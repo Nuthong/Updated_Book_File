@@ -212,6 +212,7 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 </style>
 <style>
 /* week-view 2026-11 — group hub cards by week or by type */
+.chapter-list.wv-on>.section-divider,.chapter-list.wv-on>details.ds-older{display:none;}
 .wv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 2px 2px;}
 .wv-label{font-size:.85rem;font-weight:600;color:var(--text-soft);}
 .wv-seg{display:inline-flex;border:1px solid var(--ds-line,#d9d4c7);border-radius:999px;overflow:hidden;background:var(--panel,#fff);}
@@ -260,15 +261,16 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
   </div>
   <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
 </div>
-<a class="chapter-card" data-week="1" href="Exercise1_C_Basics.html">
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">💻</div>
   <div class="chapter-info">
-    <div class="chapter-title">Week 1 · Exercise 1 · ภาษา C พื้นฐาน (5 ข้อ)</div>
+    <div class="chapter-title"><a class="cc-main" href="Exercise1_C_Basics.html">Week 1 · Exercise 1 · ภาษา C พื้นฐาน (5 ข้อ)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">printf/scanf, รูปแบบ %2.1f, char + int, รับ string ด้วย %s, ผลรวมเลขสองจำนวน — เฉลยมีโค้ดที่ผ่านเทสต์และเหตุผลทุกตัวเลือก</div>
+    <div class="cc-actions"><a class="cc-dl" href="Exercise1_C_Basics.html" download="Exercise1_C_Basics.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Exercise1_C_Basics.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
 <div class="chapter-card cc-has-dl" data-week="2">
   <div class="chapter-icon">⚙️</div>
   <div class="chapter-info">
@@ -554,6 +556,7 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 /* week-view 2026-11 — no-JS fallback = the original card order */
 (function(){
   var list=document.querySelector('.chapter-list[data-week-start]'); if(!list) return;
+  list.classList.add('wv-on');
   var cards=[].slice.call(list.querySelectorAll('.chapter-card'));
   cards.forEach(function(c,i){c.setAttribute('data-wv-i',i);});
   var MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];

@@ -150,6 +150,15 @@ header h1{
   color:#F2EFE6;
   font-weight:700;
 }
+
+/* v3.4: "⬇ ดาวน์โหลด" header button (build.py --download) — saves this single offline file */
+.dl-btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--ds-r-sm,8px);background:var(--panel);color:var(--text);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;}
+.dl-btn:hover{border-color:var(--accent2);}
+@media print{.dl-btn{display:none!important;}}
+
+/* v3.7: fenced code in text fields (see splitFences in format.js) */
+pre.code-block{max-width:100%;overflow-x:auto;margin:8px 0;padding:12px 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84rem;line-height:1.55;white-space:pre;border:1px solid var(--border);border-radius:var(--ds-r,12px);background:var(--soft,var(--panel));color:var(--text);}
+pre.code-block code{background:none;padding:0;font-size:inherit;color:inherit;}
 .mode-toggle{
   display:flex;
   border:1px solid rgba(242,239,230,0.4);
@@ -794,6 +803,8 @@ html[data-sidebar="closed"] .sb-reopen{display:block;position:sticky;top:80px;al
 .hdr-meta{margin:2px 0 0;font-size:.85rem;color:#F2EFE6;opacity:.9;overflow-wrap:anywhere;}
 /* v2.4 multi (checkbox) */
 .multi-opts{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+/* v3.4: select fills the card so long options are not cut */
+.sub-item select{width:100%;max-width:100%;text-overflow:ellipsis;}
 .multi-opts .mopt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--ds-r-sm);background:var(--panel);color:var(--text);cursor:pointer;font-weight:400;line-height:1.5;}
 .multi-opts .mopt input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--navy);cursor:pointer;}
 .multi-opts .mopt:not(.mopt-ok):not(.mopt-bad):has(input:checked){border-color:var(--navy);background:var(--accent-soft);}
@@ -886,6 +897,7 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
       <option value="countdown">นับถอยหลัง</option>
     </select>
     <input type="number" id="countdownMinutes" placeholder="นาที" min="1" style="width:70px;padding:6px;border:1px solid var(--border);border-radius:var(--ds-r-sm);">
+    <a class="dl-btn" href="Minna_L02_Vocab_Quiz.html" download="Minna_L02_Vocab_Quiz.html" title="ดาวน์โหลดไฟล์ HTML ไว้เปิดออฟไลน์ (ไฟล์เดียวจบ)">⬇ ดาวน์โหลด</a>
     <div class="view-controls" id="viewControls">
       <button type="button" id="fontDownBtn" title="ลดขนาดตัวอักษร">ก−</button>
       <button type="button" id="fontResetBtn" title="ขนาดตัวอักษรปกติ">ก</button>
@@ -1173,15 +1185,53 @@ function escHtml(str){
   const s = decodeCommonEntities(String(str));
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-/* v3.0: inline formatting for plain-text fields — `code` and **bold** (escaped first, so no raw HTML gets through) */
-function fmtText(str){
-  let t = escHtml(str);
-  t = t.replace(/`([^`\n]+?)`/g, "<code>$1</code>");
+/* v3.0: inline formatting for plain-text fields — `code`, **bold** and (v3.4) *italic* (escaped first, so no raw HTML gets through) */
+function fmtInline(t){
   t = t.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  // v3.4: *italic* — opening * not followed by a space, closing * not preceded by one, so "* = note" stays literal
+  t = t.replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?!\*)/g, "$1<em>$2</em>");
   return t;
+}
+/* v3.7: ```fenced code``` inside any text field (callouts, body, quiz prompt/steps) -> <pre class="code-block">.
+   Old pages relied on it; without this the fences showed as literal ``` characters. */
+function splitFences(str, plain){
+  const s = String(str === undefined || str === null ? "" : str);
+  if(s.indexOf("```") < 0) return plain(s);
+  const re = /```[A-Za-z0-9_+#.-]*[ \t]*\n?([\s\S]*?)```/g;
+  let out = "", last = 0, m;
+  while((m = re.exec(s))){
+    out += plain(s.slice(last, m.index)).replace(/\s+$/, "")
+         + '<pre class="code-block"><code>' + escHtml(m[1].replace(/\n+$/, "")) + '</code></pre>';
+    last = re.lastIndex;
+  }
+  return out + plain(s.slice(last)).replace(/^\s+/, "");
+}
+function fmtText(str){ return splitFences(str, fmtTextPlain); }
+function fmtTextPlain(str){
+  let t = escHtml(str);
+  const codes = [];
+  t = t.replace(/`([^`\n]+?)`/g, (m, c) => { codes.push(c); return "\u0000C" + (codes.length - 1) + "\u0000"; });
+  t = fmtInline(t);
+  return t.replace(/\u0000C(\d+)\u0000/g, (m, i) => "<code>" + codes[+i] + "</code>");
+}
+/* v3.4: the same inline markdown inside trusted HTML tables (cells written as `code` / **bold** used to show raw);
+   only text between tags is touched, and <pre>/<code> contents are left alone */
+function fmtHtmlCells(html){
+  return String(html).split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/i).map((part, i) => {
+    if(i % 2) return part;
+    return part.replace(/>([^<]+)</g, (m, txt) => {
+      const codes = [];
+      let t = txt.replace(/`([^`\n]+?)`/g, (mm, c) => { codes.push(c); return "\u0000C" + (codes.length - 1) + "\u0000"; });
+      t = fmtInline(t).replace(/\u0000C(\d+)\u0000/g, (mm, k) => "<code>" + codes[+k] + "</code>");
+      return ">" + t + "<";
+    });
+  }).join("");
 }
 
 function sanitizePromptHtml(str){
+  return splitFences(str, sanitizePromptPlain);
+}
+function sanitizePromptPlain(str){
   if(str === undefined || str === null) return "";
   str = String(str);
   const placeholders = [];
@@ -1312,6 +1362,23 @@ function subControlHtml(q, qIdx, subIdx, isChecked){
     });
     h += '</div>';
     if(!isChecked) h += '<div class="multi-hint">เลือกได้หลายข้อ — ติ๊กข้อที่ไม่ถูกจะถูกหักคะแนน</div>';
+    return h;
+  }
+  if(sub.type==="choice"){
+    // v3.4: single-answer multiple choice as radio cards (long options stay readable; select truncates them)
+    const cur = userAnswers[key];
+    h += '<div class="multi-opts choice-opts" role="radiogroup" aria-label="'+escHtml(sub.label)+'">';
+    sub.options.forEach((opt, oi)=>{
+      let cls = "mopt", tag = "";
+      if(isChecked){
+        const on = cur === opt, ok = opt === sub.correctAnswer;
+        if(on && ok){ cls += " mopt-ok"; tag = "✓ ถูก"; }
+        else if(on && !ok){ cls += " mopt-bad"; tag = "✗ ไม่ถูก"; }
+        else if(!on && ok){ cls += " mopt-miss"; tag = "คำตอบที่ถูก"; }
+      }
+      h += '<label class="'+cls+'"><input type="radio" name="r_'+key+'" data-ckey="'+key+'" value="'+escHtml(opt)+'" '+(cur===opt?"checked ":"")+disabledAttr+'><span>'+escHtml(opt)+'</span>'+(tag?'<span class="mtag">'+tag+'</span>':'')+'</label>';
+    });
+    h += '</div>';
     return h;
   }
   if(sub.type==="select"){
@@ -1752,7 +1819,7 @@ function renderExercise(){
     main.appendChild(card);
   });
 
-  main.querySelectorAll("select,input").forEach(el=>{
+  main.querySelectorAll("select,input[data-key]").forEach(el=>{
     el.addEventListener("input", (e)=>{
       const key = e.target.getAttribute("data-key");
       userAnswers[key] = e.target.value;
@@ -1760,6 +1827,16 @@ function renderExercise(){
       main.querySelectorAll('[data-key="'+key+'"]').forEach(other=>{
         if(other !== e.target && other.value !== e.target.value) other.value = e.target.value;
       });
+      saveProgress();
+      renderNavGrid();
+    });
+  });
+
+  main.querySelectorAll("input[data-ckey]").forEach(el=>{
+    el.addEventListener("change", (e)=>{
+      const key = e.target.getAttribute("data-ckey");
+      userAnswers[key] = e.target.value;
+      clearPracticeMark(key);
       saveProgress();
       renderNavGrid();
     });
@@ -3985,9 +4062,10 @@ if(document.documentElement.getAttribute("data-sidebar") === "closed"){
   }
   function uniqueLabel(base){
     var used = {};
-    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label")] = 1; });
-    if(!used[base]) return base;
-    for(var i=2;;i++){ if(!used[base+" ("+i+")"]) return base+" ("+i+")"; }
+    // landmark-unique compares labels case-insensitively ("Watt" vs "watt" collide)
+    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label").toLowerCase()] = 1; });
+    if(!used[base.toLowerCase()]) return base;
+    for(var i=2;;i++){ if(!used[(base+" ("+i+")").toLowerCase()]) return base+" ("+i+")"; }
   }
   function fixScroll(){
     Array.prototype.forEach.call(document.querySelectorAll("pre,table,div,ul,ol,section,span,p,code,figure,dl"), function(el){
@@ -4054,6 +4132,5 @@ if(document.documentElement.getAttribute("data-sidebar") === "closed"){
   }).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
-<script src="minna-typing.js"></script>
 </body>
 </html>

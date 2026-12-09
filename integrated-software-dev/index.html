@@ -212,6 +212,7 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 </style>
 <style>
 /* week-view 2026-11 — group hub cards by week or by type */
+.chapter-list.wv-on>.section-divider,.chapter-list.wv-on>details.ds-older{display:none;}
 .wv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 2px 2px;}
 .wv-label{font-size:.85rem;font-weight:600;color:var(--text-soft);}
 .wv-seg{display:inline-flex;border:1px solid var(--ds-line,#d9d4c7);border-radius:999px;overflow:hidden;background:var(--panel,#fff);}
@@ -250,42 +251,46 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 </header>
 <div class="wrap">
   <div class="chapter-list" data-week-start="2026-11-09">
-<a class="chapter-card" data-week="1" href="Week1_Setup_Summary.html">
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">🛠️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Week 1 · เตรียมเครื่องมือ Java Spring Boot</div>
+    <div class="chapter-title"><a class="cc-main" href="Week1_Setup_Summary.html">Week 1 · เตรียมเครื่องมือ Java Spring Boot</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">ภาพรวมรายวิชา, ติดตั้ง VS Code / OpenJDK 21 / Git, clone + build + run โปรเจกต์ taco-cloud ด้วย Maven Wrapper และ Extensions</div>
+    <div class="cc-actions"><a class="cc-dl" href="Week1_Setup_Summary.html" download="Week1_Setup_Summary.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Week1_Setup_Summary.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" data-week="1" href="OOP_Java_Quiz.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">🧩</div>
   <div class="chapter-info">
-    <div class="chapter-title">Week 1 · OOP (Java) · แบบทดสอบ 20 ข้อ</div>
+    <div class="chapter-title"><a class="cc-main" href="OOP_Java_Quiz.html">Week 1 · OOP (Java) · แบบทดสอบ 20 ข้อ</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">Interface, Abstract Class, Encapsulation, Overriding/Overloading, Generics, SOLID, Lambda, Exception, เตรียมสู่ Spring IoC/DI — ติ๊กเลือก 2 จาก 5 คะแนนบางส่วน พร้อมเหตุผลทุกตัวเลือก</div>
+    <div class="cc-actions"><a class="cc-dl" href="OOP_Java_Quiz.html" download="OOP_Java_Quiz.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: OOP_Java_Quiz.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" data-week="1" href="Requirements_Architecture_Quiz.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">📐</div>
   <div class="chapter-info">
-    <div class="chapter-title">Week 1 · Software Requirements, Architecture &amp; Design · แบบทดสอบ 20 ข้อ</div>
+    <div class="chapter-title"><a class="cc-main" href="Requirements_Architecture_Quiz.html">Week 1 · Software Requirements, Architecture &amp; Design · แบบทดสอบ 20 ข้อ</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">Functional/Non-Functional Requirements, INVEST, DDD, Layered Architecture, Normalization, CI/CD, Git Flow/Trunk-Based, merge/rebase, cherry-pick, Branch Protection, DB Migration — ติ๊กเลือก 2 จาก 5 คะแนนบางส่วน พร้อมเหตุผลทุกตัวเลือก</div>
+    <div class="cc-actions"><a class="cc-dl" href="Requirements_Architecture_Quiz.html" download="Requirements_Architecture_Quiz.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Requirements_Architecture_Quiz.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" data-week="1" href="Spring_Framework_Quiz.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">🌱</div>
   <div class="chapter-info">
-    <div class="chapter-title">Week 1 · Spring Framework &amp; Modern Application Development · แบบทดสอบ 20 ข้อ</div>
+    <div class="chapter-title"><a class="cc-main" href="Spring_Framework_Quiz.html">Week 1 · Spring Framework &amp; Modern Application Development · แบบทดสอบ 20 ข้อ</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">Framework/DI, Frontend–Backend, UI/UX, Validation, REST, เลือกฐานข้อมูล, Testing, Linter, Docker, Stateless, CI/CD, Microservices, APM/Logging, Security — ติ๊กเลือก 2 จาก 5 คะแนนบางส่วน พร้อมเหตุผลทุกตัวเลือก</div>
+    <div class="cc-actions"><a class="cc-dl" href="Spring_Framework_Quiz.html" download="Spring_Framework_Quiz.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Spring_Framework_Quiz.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
 <div class="chapter-card cc-has-dl" data-week="2">
   <div class="chapter-icon">🌱</div>
   <div class="chapter-info">
@@ -511,6 +516,7 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 /* week-view 2026-11 — no-JS fallback = the original card order */
 (function(){
   var list=document.querySelector('.chapter-list[data-week-start]'); if(!list) return;
+  list.classList.add('wv-on');
   var cards=[].slice.call(list.querySelectorAll('.chapter-card'));
   cards.forEach(function(c,i){c.setAttribute('data-wv-i',i);});
   var MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
