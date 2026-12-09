@@ -210,6 +210,37 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 @media (max-width:700px){body > header,body > .header,body > .site-header{position:relative!important;top:auto!important;}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 </style>
+<style>
+/* week-view 2026-11 — group hub cards by week or by type */
+.chapter-list.wv-on>.section-divider,.chapter-list.wv-on>details.ds-older{display:none;}
+.wv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 2px 2px;}
+.wv-label{font-size:.85rem;font-weight:600;color:var(--text-soft);}
+.wv-seg{display:inline-flex;border:1px solid var(--ds-line,#d9d4c7);border-radius:999px;overflow:hidden;background:var(--panel,#fff);}
+.wv-seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:6px 16px;border:0;background:transparent;color:var(--text);cursor:pointer;}
+.wv-seg button+button{border-left:1px solid var(--ds-line,#d9d4c7);}
+.wv-seg button[aria-pressed="true"]{background:var(--navy-deep,#0F2740);color:#fff;}
+.wv-seg button:focus-visible{outline:3px solid var(--flag,#C9A24B);outline-offset:-3px;}
+.wv-hint{font-size:.82rem;color:var(--text-soft);}
+.chapter-list .ds-group-title.wv-h{display:flex;align-items:baseline;gap:10px;text-transform:none;letter-spacing:.2px;font-size:1rem;color:var(--text);border-bottom:1px solid var(--ds-line,#d9d4c7);padding-bottom:6px;margin-top:22px;}
+.chapter-list .ds-group-title.wv-h:first-child{margin-top:4px;}
+.wv-h .wv-sub{font-size:.82rem;font-weight:500;color:var(--text-soft);}
+.ds-badge--all{background:#E6EEF8;color:#1E4A7A;}
+:root[data-theme="dark"] .wv-seg button[aria-pressed="true"]{background:#C9A24B;color:#14202E;}
+:root[data-theme="dark"] .ds-badge--all{background:#1B2F47;color:#A9CBF0;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wv-seg button[aria-pressed="true"]{background:#C9A24B;color:#14202E;}:root:not([data-theme="light"]) .ds-badge--all{background:#1B2F47;color:#A9CBF0;}}
+</style>
+<style>
+/* card-download 2026-11: download button on hub cards (stretched-link card, no nested links; no cursor:pointer on the div,
+   or the a11y layer would turn it into role=button) */
+.cc-has-dl{position:relative;}
+.cc-main{color:inherit;text-decoration:none;}
+.cc-main::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;}
+.cc-main:focus-visible{outline:none;}
+.cc-main:focus-visible::after{outline:3px solid var(--a11y-focus,#1a5fb4);outline-offset:2px;}
+.cc-actions{margin-top:10px;}
+.cc-dl{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1.5px solid var(--accent2);border-radius:var(--ds-r-pill,999px);background:var(--panel);color:var(--navy);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;}
+.cc-dl:hover{background:var(--ds-tint);}
+</style>
 </head>
 <body>
 <header>
@@ -219,34 +250,37 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
   <p>300-2203 การพัฒนาระบบซอฟต์แวร์ฝั่งหลัง — สรุปบทเรียนฉบับอ่านง่าย พร้อมมินิเกมโต้ตอบ</p>
 </header>
 <div class="wrap">
-  <div class="chapter-list">
-<a class="chapter-card" href="Docker_Intro_and_Overview.html">
+  <div class="chapter-list" data-week-start="2026-11-09">
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">🐳</div>
   <div class="chapter-info">
-    <div class="chapter-title">Docker · Intro &amp; Overview</div>
+    <div class="chapter-title"><a class="cc-main" href="Docker_Intro_and_Overview.html">Docker · Intro &amp; Overview</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Container, Image, SDLC กับ Docker (Dev/Test/Build/Secure) — พร้อมมินิเกมโต้ตอบ</div>
+    <div class="cc-actions"><a class="cc-dl" href="Docker_Intro_and_Overview.html" download="Docker_Intro_and_Overview.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Docker_Intro_and_Overview.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="HTTP_Protocol_and_Application.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">🌐</div>
   <div class="chapter-info">
-    <div class="chapter-title">HTTP · Protocol &amp; Application</div>
+    <div class="chapter-title"><a class="cc-main" href="HTTP_Protocol_and_Application.html">HTTP · Protocol &amp; Application</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Request-Response, HTTP vs HTTPS, สถาปัตยกรรม Client-Server — พร้อมมินิเกมโต้ตอบ</div>
+    <div class="cc-actions"><a class="cc-dl" href="HTTP_Protocol_and_Application.html" download="HTTP_Protocol_and_Application.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: HTTP_Protocol_and_Application.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Backend_Security_and_API.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">🔐</div>
   <div class="chapter-info">
-    <div class="chapter-title">Security · Backend Security &amp; API</div>
+    <div class="chapter-title"><a class="cc-main" href="Backend_Security_and_API.html">Security · Backend Security &amp; API</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">SQL Injection, Error Handling/HTTP Status Code, Password Hashing, RBAC — เตรียมสอบปลายภาค พร้อมมินิเกม 10 เกม</div>
+    <div class="cc-actions"><a class="cc-dl" href="Backend_Security_and_API.html" download="Backend_Security_and_API.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Backend_Security_and_API.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
   </div>
 </div>
 <footer>สรุปบทเรียนสำหรับทบทวน — ไม่ใช่เอกสารทางการของวิชา</footer>
@@ -436,6 +470,49 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
   new MutationObserver(function(muts){
     for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes.length || muts[i].removedNodes.length){ later(); return; } }
   }).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* week-view 2026-11 — no-JS fallback = the original card order */
+(function(){
+  var list=document.querySelector('.chapter-list[data-week-start]'); if(!list) return;
+  list.classList.add('wv-on');
+  var cards=[].slice.call(list.querySelectorAll('.chapter-card'));
+  cards.forEach(function(c,i){c.setAttribute('data-wv-i',i);});
+  var MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var p=list.getAttribute('data-week-start').split('-'); var start=new Date(+p[0],+p[1]-1,+p[2]);
+  function range(w){var a=new Date(start);a.setDate(a.getDate()+7*(w-1));var b=new Date(a);b.setDate(b.getDate()+4);
+    var y=' '+(b.getFullYear()+543);
+    return a.getMonth()===b.getMonth()? a.getDate()+'–'+b.getDate()+' '+MON[b.getMonth()]+y : a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]+y;}
+  function wk(c){return +(c.getAttribute('data-week')||0);}
+  function kind(c){return c.querySelector('.ds-badge--quiz')?1:0;}
+  var KIND=['สรุปบทเรียน','แบบฝึกหัดและแบบทดสอบ'];
+  var bar=document.createElement('div'); bar.className='wv-bar';
+  bar.innerHTML='<span class="wv-label" id="wvLabel">จัดเรียง:</span><div class="wv-seg" role="group" aria-labelledby="wvLabel">'+
+    '<button type="button" data-v="week">ตามสัปดาห์</button><button type="button" data-v="kind">ตามประเภท</button></div>'+
+    '<span class="wv-hint" aria-live="polite"></span>';
+  list.parentNode.insertBefore(bar,list);
+  var hint=bar.querySelector('.wv-hint');
+  function h(text,sub){var e=document.createElement('h2');e.className='ds-group-title wv-h';e.textContent=text+' ';
+    if(sub){var s=document.createElement('span');s.className='wv-sub';s.textContent=sub;e.appendChild(s);} return e;}
+  function render(v){
+    [].slice.call(list.querySelectorAll('.wv-h')).forEach(function(e){e.remove();});
+    var groups={},order=[];
+    cards.forEach(function(c){var k=v==='week'?wk(c):kind(c); if(!(k in groups)){groups[k]=[];order.push(k);} groups[k].push(c);});
+    order.sort(function(a,b){ if(v==='week'){ if(a===0)return 1; if(b===0)return -1; } return a-b; });
+    order.forEach(function(k){
+      var g=groups[k].sort(function(a,b){ return v==='week' ? (kind(a)-kind(b)) || (a.getAttribute('data-wv-i')-b.getAttribute('data-wv-i'))
+                                                            : ((wk(a)||99)-(wk(b)||99)) || (a.getAttribute('data-wv-i')-b.getAttribute('data-wv-i')); });
+      var head = v==='week' ? (k===0 ? h('ภาพรวมทั้งวิชา','ใช้ทบทวนได้ทุกสัปดาห์') : h('Week '+k, range(k))) : h(KIND[k], g.length+' รายการ');
+      list.appendChild(head); g.forEach(function(c){list.appendChild(c);});
+    });
+    [].slice.call(bar.querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===v));});
+    hint.textContent = v==='week' ? 'เรียงจากสัปดาห์แรกไปล่าสุด' : 'แยกสรุปกับแบบฝึกหัด เรียงตามสัปดาห์ในแต่ละกลุ่ม';
+    try{localStorage.setItem('hub_view',v);}catch(e){}
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-v]'); if(b) render(b.getAttribute('data-v'));});
+  var v='week'; try{ if(localStorage.getItem('hub_view')==='kind') v='kind'; }catch(e){}
+  render(v);
 })();
 </script>
 </body>

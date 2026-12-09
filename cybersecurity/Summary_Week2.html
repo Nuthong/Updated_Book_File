@@ -150,6 +150,15 @@ header h1{
   color:#F2EFE6;
   font-weight:700;
 }
+
+/* v3.4: "⬇ ดาวน์โหลด" header button (build.py --download) — saves this single offline file */
+.dl-btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--ds-r-sm,8px);background:var(--panel);color:var(--text);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;}
+.dl-btn:hover{border-color:var(--accent2);}
+@media print{.dl-btn{display:none!important;}}
+
+/* v3.7: fenced code in text fields (see splitFences in format.js) */
+pre.code-block{max-width:100%;overflow-x:auto;margin:8px 0;padding:12px 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84rem;line-height:1.55;white-space:pre;border:1px solid var(--border);border-radius:var(--ds-r,12px);background:var(--soft,var(--panel));color:var(--text);}
+pre.code-block code{background:none;padding:0;font-size:inherit;color:inherit;}
 header .subtitle{
   font-size:0.78125rem;
   color:#C9C2AE;
@@ -360,7 +369,10 @@ select.cloze-blank{min-width:110px;}
 
 /* match */
 .match-grid{display:flex;gap:24px;}
-.match-col{flex:1;display:flex;flex-direction:column;gap:8px;}
+.match-col{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;}
+/* v3.5: long tokens such as @EnableAutoConfiguration must wrap, or the grid pushes the page wider than a phone */
+.match-item,.sort-item,.order-item,.bucket-item{overflow-wrap:anywhere;min-width:0;}
+@media (max-width:480px){.match-grid{gap:10px;}}
 .match-item{
   padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--ds-r-sm);background:var(--panel);
   cursor:pointer;font-size:0.8125rem;color:var(--text);transition:.1s;
@@ -526,6 +538,30 @@ html[data-sidebar="closed"] .sb-reopen{display:block;position:sticky;top:80px;al
 .src-ref{display:inline-block;margin:-4px 0 14px 0;font-size:0.75rem;color:var(--text-soft);background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-family:'JetBrains Mono',monospace;}
 .callout-added{background:transparent;border:1.5px dashed var(--accent2);border-left:4px dashed var(--accent2);white-space:pre-wrap;}
 .callout-added .callout-title{color:var(--accent2-text);font-style:italic;}
+/* v3.4 code block + link card */
+.code-figure{margin:12px 0;}
+.code-figure figcaption{font-size:.82rem;font-weight:700;color:var(--text-soft);margin:0 0 4px;}
+pre.code-block{max-width:100%;overflow-x:auto;margin:0;padding:12px 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84rem;line-height:1.55;white-space:pre;border:1px solid var(--border);border-radius:var(--ds-r,12px);background:var(--soft,var(--panel));color:var(--text);}
+pre.code-block code{background:none;padding:0;font-size:inherit;color:inherit;}
+.link-card{display:flex;flex-direction:column;gap:2px;margin:12px 0;padding:10px 14px;border:1.5px solid var(--accent2);border-radius:var(--ds-r,12px);background:var(--panel);color:var(--text);text-decoration:none;}
+.link-card:hover{background:var(--accent-soft);}
+.link-card-title{font-weight:700;color:var(--accent2-text,var(--text));}
+.link-card-note{font-size:.88rem;color:var(--text-soft);}
+/* v3.3 more-block: collapsible detail under a short summary */
+.more-block{margin:14px 0;border:1px solid var(--border);border-radius:var(--ds-r,12px);background:var(--panel);}
+.more-block > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;min-height:44px;font-weight:700;color:var(--accent2-text);}
+.more-block > summary::-webkit-details-marker{display:none;}
+.more-block > summary:hover{background:var(--accent-soft);}
+.more-icon{display:inline-block;transition:transform .15s;}
+.more-block[open] > summary .more-icon{transform:rotate(90deg);}
+.more-title{font-weight:600;color:var(--text);}
+.more-tag{font-size:.78rem;font-weight:600;font-style:italic;color:var(--accent2-text);border:1px dashed var(--accent2);border-radius:999px;padding:1px 8px;}
+.more-body{padding:4px 16px 14px;border-top:1px solid var(--border);}
+.more-added .more-body{border-top-style:dashed;}
+.more-ref{font-size:.85rem;color:var(--text-soft);margin:8px 0 6px;}
+.more-text{white-space:pre-wrap;line-height:1.8;}
+.more-body table{margin-top:10px;}
+@media print{ .more-block > summary .more-icon{display:none;} }
 @media print{ .callout-added{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
 
 /* ===== v2: readable text colors (WCAG AA 4.5:1) + no sideways scroll on phones =====
@@ -901,12 +937,13 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
       <span class="vc-sep"></span>
       <button type="button" id="themeToggleBtn" title="สลับเป็นโหมดมืด">🌙</button>
     </div>
+    <a class="dl-btn" href="Summary_Week2.html" download="Summary_Week2.html" title="ดาวน์โหลดไฟล์ HTML ไว้เปิดออฟไลน์ (ไฟล์เดียวจบ)">⬇ ดาวน์โหลด</a>
     <button type="button" id="printBtn" title="พิมพ์หรือบันทึกเป็น PDF (แสดงทุกแท็บ ซ่อนเกมและปุ่ม)">🖨 พิมพ์</button>
     <button class="calc-toggle-btn" id="calcHeaderBtn" style="margin-top:0;">🧮 เครื่องคิดเลข</button>
   </div>
 </header>
 
-<nav class="tab-bar" id="tabBar" aria-label="แท็บเนื้อหา"></nav>
+<nav class="tab-nav" id="tabNav" aria-label="แท็บเนื้อหา" hidden><div class="tab-bar" id="tabBar" role="tablist" aria-label="แท็บเนื้อหา"></div></nav>
 
 <div class="layout">
   <button type="button" class="sb-reopen" id="sbReopenBtn" title="แสดงสารบัญ" aria-label="แสดงสารบัญ" aria-expanded="true">☰</button>
@@ -1173,12 +1210,47 @@ function escHtml(str){
   const s = decodeCommonEntities(String(str));
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-/* v3.0: inline formatting for plain-text fields — `code` and **bold** (escaped first, so no raw HTML gets through) */
-function fmtText(str){
-  let t = escHtml(str);
-  t = t.replace(/`([^`\n]+?)`/g, "<code>$1</code>");
+/* v3.0: inline formatting for plain-text fields — `code`, **bold** and (v3.4) *italic* (escaped first, so no raw HTML gets through) */
+function fmtInline(t){
   t = t.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  // v3.4: *italic* — opening * not followed by a space, closing * not preceded by one, so "* = note" stays literal
+  t = t.replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?!\*)/g, "$1<em>$2</em>");
   return t;
+}
+/* v3.7: ```fenced code``` inside any text field (callouts, body, quiz prompt/steps) -> <pre class="code-block">.
+   Old pages relied on it; without this the fences showed as literal ``` characters. */
+function splitFences(str, plain){
+  const s = String(str === undefined || str === null ? "" : str);
+  if(s.indexOf("```") < 0) return plain(s);
+  const re = /```[A-Za-z0-9_+#.-]*[ \t]*\n?([\s\S]*?)```/g;
+  let out = "", last = 0, m;
+  while((m = re.exec(s))){
+    out += plain(s.slice(last, m.index)).replace(/\s+$/, "")
+         + '<pre class="code-block"><code>' + escHtml(m[1].replace(/\n+$/, "")) + '</code></pre>';
+    last = re.lastIndex;
+  }
+  return out + plain(s.slice(last)).replace(/^\s+/, "");
+}
+function fmtText(str){ return splitFences(str, fmtTextPlain); }
+function fmtTextPlain(str){
+  let t = escHtml(str);
+  const codes = [];
+  t = t.replace(/`([^`\n]+?)`/g, (m, c) => { codes.push(c); return "\u0000C" + (codes.length - 1) + "\u0000"; });
+  t = fmtInline(t);
+  return t.replace(/\u0000C(\d+)\u0000/g, (m, i) => "<code>" + codes[+i] + "</code>");
+}
+/* v3.4: the same inline markdown inside trusted HTML tables (cells written as `code` / **bold** used to show raw);
+   only text between tags is touched, and <pre>/<code> contents are left alone */
+function fmtHtmlCells(html){
+  return String(html).split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/i).map((part, i) => {
+    if(i % 2) return part;
+    return part.replace(/>([^<]+)</g, (m, txt) => {
+      const codes = [];
+      let t = txt.replace(/`([^`\n]+?)`/g, (mm, c) => { codes.push(c); return "\u0000C" + (codes.length - 1) + "\u0000"; });
+      t = fmtInline(t).replace(/\u0000C(\d+)\u0000/g, (mm, k) => "<code>" + codes[+k] + "</code>");
+      return ">" + t + "<";
+    });
+  }).join("");
 }
 /* v3.1: compact HTML diagram (same data as before: {type:"diagram", layout:"lifeline"|"flow", title, actors, steps:[{from,to,label,note}]}) */
 function dgEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -2019,14 +2091,30 @@ function renderContent(){
         html += '<div class="body-text">'+fmtText(block.content)+'</div>';
       } else if(block.type === "added"){
         html += '<div class="callout callout-added"><span class="callout-title">✎ เพิ่มโดย Claude — ไม่มีในต้นฉบับ</span>'+fmtText(block.content)+'</div>';
+      } else if(block.type === "more"){
+        // v3.3: collapsible "ขยายความเพิ่มเติม" — short text stays above, the detail opens on demand
+        html += '<details class="more-block'+(block.added ? ' more-added' : '')+'"><summary><span class="more-icon" aria-hidden="true">▸</span>'
+          + '<span class="more-label">ขยายความเพิ่มเติม</span>'+(block.title ? '<span class="more-title">'+escHtml(block.title)+'</span>' : '')
+          + (block.added ? '<span class="more-tag">✎ เพิ่มโดย Claude</span>' : '') + '</summary><div class="more-body">'
+          + (block.ref ? '<div class="more-ref">📄 อ้างอิง: '+escHtml(block.ref)+'</div>' : '')
+          + (block.content ? '<div class="more-text">'+fmtText(block.content)+'</div>' : '')
+          + (block.table ? fmtHtmlCells(block.table) : '') + '</div></details>';
       } else if(block.type === "warning"){
         html += '<div class="callout callout-warning"><span class="callout-title">ข้อควรระวัง</span>'+fmtText(block.content)+'</div>';
       } else if(block.type === "formula"){
-        html += '<div class="callout callout-formula"><span class="callout-title">'+escHtml(block.label || "สูตร")+'</span>'+escHtml(block.content)+'</div>';
+        html += '<div class="callout callout-formula"><span class="callout-title">'+escHtml(block.label || "สูตร")+'</span>'+splitFences(block.content, escHtml)+'</div>';
       } else if(block.type === "subheading"){
         html += '<h3>'+escHtml(block.content)+'</h3>';
       } else if(block.type === "table"){
-        html += block.content;
+        html += fmtHtmlCells(block.content);
+      } else if(block.type === "code"){
+        // v3.4: code block — escaped, scrolls inside its own box on narrow screens
+        html += '<figure class="code-figure">' + (block.label ? '<figcaption>'+escHtml(block.label)+'</figcaption>' : '')
+          + '<pre class="code-block" tabindex="0" role="region" aria-label="'+escHtml(block.label || "โค้ด")+'"><code>'+escHtml(block.content || "")+'</code></pre></figure>';
+      } else if(block.type === "link"){
+        // v3.4: link card to another page (e.g. the detailed version of this topic)
+        html += '<a class="link-card" href="'+escHtml(block.href || "#")+'"><span class="link-card-title">🔗 '+escHtml(block.title || block.href || "")+'</span>'
+          + (block.note ? '<span class="link-card-note">'+fmtText(block.note)+'</span>' : '') + '</a>';
       } else if(block.type === "quizref"){
         const qhref = String(block.href || "");
         const qtitle = block.title || "แบบฝึกหัด";
@@ -2064,18 +2152,43 @@ function sectionInActiveTab(sec){
   if(!ACTIVE_TAB) return true;
   return !sec.tab || sec.tab === ACTIVE_TAB;
 }
+window.addEventListener("beforeprint", ()=>document.querySelectorAll("details.more-block").forEach(d=>{ d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; }));
+window.addEventListener("afterprint", ()=>document.querySelectorAll("details.more-block").forEach(d=>{ d.open = d.dataset.wasOpen === "1"; }));
 function renderTabs(){
   const bar = document.getElementById("tabBar");
-  if(TAB_NAMES.length < 2){ bar.classList.remove("on"); return; }
+  const nav = document.getElementById("tabNav");
+  if(TAB_NAMES.length < 2){ bar.classList.remove("on"); if(nav) nav.hidden = true; return; }
   bar.classList.add("on");
+  if(nav) nav.hidden = false;
   bar.innerHTML = "";
-  TAB_NAMES.forEach(name=>{
+  TAB_NAMES.forEach((name, i)=>{
     const n = SECTIONS.filter(sc=>!sc.tab || sc.tab === name).length;
     const b = document.createElement("button");
+    const on = name === ACTIVE_TAB;
     b.type = "button";
-    b.className = (name === ACTIVE_TAB) ? "active" : "";
+    b.id = "tabBtn_"+i;
+    b.className = on ? "active" : "";
+    /* v3.6: WAI-ARIA tabs pattern - role, selected state, roving tabindex, arrow/Home/End keys.
+       #mainArea keeps its <main> landmark (no role=tabpanel) so the skip link still lands on main content. */
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.setAttribute("aria-controls", "mainArea");
+    b.tabIndex = on ? 0 : -1;
     b.innerHTML = escHtml(name)+'<span class="tab-count">'+n+' หัวข้อ</span>';
     b.addEventListener("click", ()=> switchTab(name));
+    b.addEventListener("keydown", e=>{
+      const k = e.key, last = TAB_NAMES.length - 1;
+      let j = null;
+      if(k === "ArrowRight") j = i === last ? 0 : i + 1;
+      else if(k === "ArrowLeft") j = i === 0 ? last : i - 1;
+      else if(k === "Home") j = 0;
+      else if(k === "End") j = last;
+      if(j === null) return;
+      e.preventDefault();
+      switchTab(TAB_NAMES[j]);
+      const nb = document.getElementById("tabBtn_"+j);
+      if(nb) nb.focus();
+    });
     bar.appendChild(b);
   });
 }
@@ -4152,9 +4265,10 @@ if(document.documentElement.getAttribute("data-sidebar") === "closed"){
   }
   function uniqueLabel(base){
     var used = {};
-    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label")] = 1; });
-    if(!used[base]) return base;
-    for(var i=2;;i++){ if(!used[base+" ("+i+")"]) return base+" ("+i+")"; }
+    // landmark-unique compares labels case-insensitively ("Watt" vs "watt" collide)
+    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label").toLowerCase()] = 1; });
+    if(!used[base.toLowerCase()]) return base;
+    for(var i=2;;i++){ if(!used[(base+" ("+i+")").toLowerCase()]) return base+" ("+i+")"; }
   }
   function fixScroll(){
     Array.prototype.forEach.call(document.querySelectorAll("pre,table,div,ul,ol,section,span,p,code,figure,dl"), function(el){

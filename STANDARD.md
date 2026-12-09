@@ -1,0 +1,64 @@
+# มาตรฐานเดียวของห้องสมุดวิชา
+
+ทุกวิชาในโฟลเดอร์นี้ต้องผ่าน `python3 tools/check_standard.py` (exit 0) ก่อน merge เข้า `main`
+ข้อยกเว้นที่ตั้งใจเก็บไว้อยู่ใน `tools/standard.json` พร้อมเหตุผล
+
+## 1. โครงของวิชา (course)
+
+| ส่วน | ข้อกำหนด |
+|---|---|
+| โฟลเดอร์ | `<ชื่อวิชา>/index.html` (สารบัญ) + หน้าเนื้อหา `*.html` ในโฟลเดอร์เดียวกัน |
+| หน้าแรก | `index.html` ที่ root มีการ์ดวิชา (`book-card`) และบรรทัด `book-meta` |
+| สารบัญ | แบ่งตามสัปดาห์: `.chapter-list` มี `data-week-start="YYYY-MM-DD"` (วันจันทร์ของสัปดาห์ 1) และทุกการ์ดมี `data-week="N"` (0 = ภาพรวมทั้งวิชา) |
+| การ์ด | มี badge ประเภท (`ds-badge`) และปุ่มดาวน์โหลด (`cc-has-dl`) ชี้ไฟล์ที่มีอยู่จริง · การ์ดที่ชี้ข้ามไปวิชาอื่น (`../…`) ไม่ต้องมีปุ่มดาวน์โหลด |
+| ไฟล์ | ทุกไฟล์ `*.html` ในโฟลเดอร์ต้องมีการ์ดในสารบัญ (ไม่มี = WARN) |
+
+## 2. หน้า (page)
+
+- สร้างด้วย **exercise-answer-builder** (มี `const SECTIONS` หรือ `const QUESTIONS` ในไฟล์) → ไฟล์เดียวจบ ออฟไลน์ได้
+- มี `<html lang>`, `<title>`, meta viewport, ลิงก์กลับสารบัญ (`back-to-index`) ที่ชี้ไฟล์ที่มีอยู่
+- มีปุ่มดาวน์โหลดในหน้า (`class="dl-btn"` — สร้างด้วย `--download`)
+- หน้าสรุปแบบแท็บใช้ tab bar แบบ ARIA (`role="tablist"`, builder v3.6 ขึ้นไป)
+- ไม่โหลด script / stylesheet / ฟอนต์จากอินเทอร์เน็ต
+- ผ่าน `audit_page.js` (ไม่มี overflow, contrast, ข้อผิดพลาด JS) — ตรวจก่อน publish ทุกครั้ง
+
+## 3. วิชาหน้าเดียว (single-page)
+
+วิชาที่ตัวสารบัญคือเนื้อหา (`7habits`, `statistics`, `kana_quiz`) ประกาศใน `standard.json` → `single_page_courses`
+ต้องมี `lang`, `title`, viewport และลิงก์กลับหน้าหลัก · การโหลด script จาก CDN เป็น WARN (ยังออฟไลน์ไม่ได้)
+
+## 4. เพิ่มวิชาใหม่ (ขั้นตอนมาตรฐาน)
+
+```bash
+# 1) สร้างหน้าด้วย builder (ใช้ --download และ --back-href index.html เสมอ)
+python3 build.py lesson --data x.json --title "…" --subtitle "…" --calc no --back-href index.html --download --out W01.html
+
+# 2) publish: ถ้าเป็นวิชาใหม่ publish.py สร้างสารบัญตามแบบมาตรฐานให้ (รายสัปดาห์ + การ์ดดาวน์โหลด)
+python3 publish.py --library . --book <โฟลเดอร์> --file W01.html --name W01.html --week 1 --week-start 2026-11-09 \
+   --download --icon 📘 --tag summary --card-title "…" --card-desc "…" \
+   --new-book-title "ชื่อวิชา" --new-book-desc "…" --new-book-icon 📚 --code 310-xxxx --hub-like operating-systems --auto-meta
+
+# 3) ตรวจมาตรฐาน
+python3 tools/check_standard.py <โฟลเดอร์>
+```
+
+## 5. เมื่อ builder ออกรุ่นใหม่ — อัปเกรดหน้าเก่า
+
+หน้าทุกหน้าเก็บเนื้อหาไว้ในไฟล์เป็น JSON จึงสร้างซ้ำด้วย template ล่าสุดได้โดยไม่ต้องมีต้นฉบับ:
+
+```bash
+export EAB_SCRIPTS=<โฟลเดอร์ scripts ของ exercise-answer-builder>
+python3 tools/retrofit.py --dry-run $(grep -lE "const (SECTIONS|QUESTIONS) = " */*.html | grep -v /index.html)   # ดูก่อน
+python3 tools/retrofit.py $(grep -lE "const (SECTIONS|QUESTIONS) = " */*.html | grep -v /index.html)             # แทนที่จริง
+python3 tools/check_standard.py
+```
+
+- retrofit ตรวจว่าเนื้อหาไฟล์ใหม่ตรงกับเดิมก่อนเขียนทับ (ไม่ผ่านจะข้ามและรายงาน)
+- แก้ของเก่าที่ validator รุ่นใหม่ไม่รับให้อัตโนมัติ: `$…$` ครอบสูตร → `\(…\)`, เกม match/cloze ที่ซ้ำ → sort/เลขช่องใหม่, `<pre style=…>` → `<pre class="code-block">`
+- ความคืบหน้าของผู้เรียนในเบราว์เซอร์ผูกกับ hash ของ title + เนื้อหา ถ้าเนื้อหาไม่เปลี่ยนความคืบหน้าจะคงอยู่
+
+## 6. ข้อยกเว้นปัจจุบัน
+
+ดู `tools/standard.json` → `legacy_pages`: หน้าเขียนมือ 6 หน้าของ computer-organization
+(Topic 10–12 รุ่นเดิมและ V3) ไม่มีข้อมูล SECTIONS ให้ retrofit และโหลดฟอนต์/สคริปต์จากอินเทอร์เน็ต
+ต้องสร้างใหม่จากสื่อต้นฉบับ แล้วลบรายการออกจาก `standard.json`

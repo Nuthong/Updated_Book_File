@@ -215,6 +215,37 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
 @media (max-width:700px){body > header,body > .header,body > .site-header{position:relative!important;top:auto!important;}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 </style>
+<style>
+/* week-view 2026-11 — group hub cards by week or by type */
+.chapter-list.wv-on>.section-divider,.chapter-list.wv-on>details.ds-older{display:none;}
+.wv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 2px 2px;}
+.wv-label{font-size:.85rem;font-weight:600;color:var(--text-soft);}
+.wv-seg{display:inline-flex;border:1px solid var(--ds-line,#d9d4c7);border-radius:999px;overflow:hidden;background:var(--panel,#fff);}
+.wv-seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:6px 16px;border:0;background:transparent;color:var(--text);cursor:pointer;}
+.wv-seg button+button{border-left:1px solid var(--ds-line,#d9d4c7);}
+.wv-seg button[aria-pressed="true"]{background:var(--navy-deep,#0F2740);color:#fff;}
+.wv-seg button:focus-visible{outline:3px solid var(--flag,#C9A24B);outline-offset:-3px;}
+.wv-hint{font-size:.82rem;color:var(--text-soft);}
+.chapter-list .ds-group-title.wv-h{display:flex;align-items:baseline;gap:10px;text-transform:none;letter-spacing:.2px;font-size:1rem;color:var(--text);border-bottom:1px solid var(--ds-line,#d9d4c7);padding-bottom:6px;margin-top:22px;}
+.chapter-list .ds-group-title.wv-h:first-child{margin-top:4px;}
+.wv-h .wv-sub{font-size:.82rem;font-weight:500;color:var(--text-soft);}
+.ds-badge--all{background:#E6EEF8;color:#1E4A7A;}
+:root[data-theme="dark"] .wv-seg button[aria-pressed="true"]{background:#C9A24B;color:#14202E;}
+:root[data-theme="dark"] .ds-badge--all{background:#1B2F47;color:#A9CBF0;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wv-seg button[aria-pressed="true"]{background:#C9A24B;color:#14202E;}:root:not([data-theme="light"]) .ds-badge--all{background:#1B2F47;color:#A9CBF0;}}
+</style>
+<style>
+/* card-download 2026-11: download button on hub cards (stretched-link card, no nested links; no cursor:pointer on the div,
+   or the a11y layer would turn it into role=button) */
+.cc-has-dl{position:relative;}
+.cc-main{color:inherit;text-decoration:none;}
+.cc-main::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;}
+.cc-main:focus-visible{outline:none;}
+.cc-main:focus-visible::after{outline:3px solid var(--a11y-focus,#1a5fb4);outline-offset:2px;}
+.cc-actions{margin-top:10px;}
+.cc-dl{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1.5px solid var(--accent2);border-radius:var(--ds-r-pill,999px);background:var(--panel);color:var(--navy);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;}
+.cc-dl:hover{background:var(--ds-tint);}
+</style>
 </head>
 <body>
 <header>
@@ -224,289 +255,318 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
   <p>310-2202 Computer Organization — สรุปบทเรียนฉบับอ่านง่าย พร้อม diagram แอนิเมชัน</p>
 </header>
 <div class="wrap">
-  <div class="chapter-list">
+  <div class="chapter-list" data-week-start="2026-11-09">
 <div class="section-divider">
   <h2>ส่วนที่ 1 · LC-3 (Topic 0–9)</h2>
   <p>เริ่มจากพื้นฐานบิตและวงจร จนถึงการเขียนโปรแกรม LC-3 และ I/O — แบบฝึกหัดอยู่ถัดจาก Topic ที่เกี่ยวข้อง</p>
 </div>
-<a class="chapter-card" href="Topic0_Brushup.html">
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">🧰</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 0 · Brushup</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic0_Brushup.html">Topic 0 · Brushup</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">ปูพื้นฐานก่อนเรียน — ไฟฟ้า, ทรานซิสเตอร์, เลขฐาน, Logic Gate</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic0_Brushup.html" download="Topic0_Brushup.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic0_Brushup.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic1_Introduction_to_Computing_Systems.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="1">
   <div class="chapter-icon">🖥️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 1 · Introduction to Computing Systems</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic1_Introduction_to_Computing_Systems.html">Topic 1 · Introduction to Computing Systems</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">ภาพรวมวิชา, Von Neumann Model, ประวัติศาสตร์คอมพิวเตอร์</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic1_Introduction_to_Computing_Systems.html" download="Topic1_Introduction_to_Computing_Systems.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic1_Introduction_to_Computing_Systems.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic2_Bit_Data_Types_and_Operations.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="2">
   <div class="chapter-icon">🔢</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 2 · Bit, Data Types, and Operations</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic2_Bit_Data_Types_and_Operations.html">Topic 2 · Bit, Data Types, and Operations</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">เลขฐานสอง, 2's Complement, Logical Operations</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic2_Bit_Data_Types_and_Operations.html" download="Topic2_Bit_Data_Types_and_Operations.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic2_Bit_Data_Types_and_Operations.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic3_Digital_Logic.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="3">
   <div class="chapter-icon">⚡</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 3 · Digital Logic</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic3_Digital_Logic.html">Topic 3 · Digital Logic</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">CMOS, Combinational/Sequential Logic, State Machine</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic3_Digital_Logic.html" download="Topic3_Digital_Logic.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic3_Digital_Logic.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic4_The_von_Neumann_Model.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="4">
   <div class="chapter-icon">🔁</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 4 · The von Neumann Model</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic4_The_von_Neumann_Model.html">Topic 4 · The von Neumann Model</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Instruction Cycle 6 ขั้นตอน, Control Unit</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic4_The_von_Neumann_Model.html" download="Topic4_The_von_Neumann_Model.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic4_The_von_Neumann_Model.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic5_The_LC3_Instructions.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="5">
   <div class="chapter-icon">📜</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 5 · The LC-3 Instructions</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic5_The_LC3_Instructions.html">Topic 5 · The LC-3 Instructions</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Operate, Data Movement, Control Instructions</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic5_The_LC3_Instructions.html" download="Topic5_The_LC3_Instructions.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic5_The_LC3_Instructions.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic4-5_Exercises_Review.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="5">
   <div class="chapter-icon">✏️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 4–5 · LC-3 ISA และ Data Path</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic4-5_Exercises_Review.html">Topic 4–5 · LC-3 ISA และ Data Path</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">MAR/MDR, Instruction Format, Data Path, Instruction Cycle พร้อมเฉลยทีละขั้นตอน (14 ข้อ)</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic4-5_Exercises_Review.html" download="Topic4-5_Exercises_Review.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic4-5_Exercises_Review.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic6_LC3_Programming.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="6">
   <div class="chapter-icon">🐞</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 6 · LC-3 Programming</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic6_LC3_Programming.html">Topic 6 · LC-3 Programming</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Booting, Problem Solving, Debugging</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic6_LC3_Programming.html" download="Topic6_LC3_Programming.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic6_LC3_Programming.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic6_Exercises_LC3_Programming.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="6">
   <div class="chapter-icon">✏️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 6 · LC-3 Programming</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic6_Exercises_LC3_Programming.html">Topic 6 · LC-3 Programming</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">โจทย์เขียน/trace โปรแกรม LC-3 (ข้อ 6.3-6.18) พร้อมเฉลยทีละขั้นตอน</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic6_Exercises_LC3_Programming.html" download="Topic6_Exercises_LC3_Programming.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic6_Exercises_LC3_Programming.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic7_Assembly_Language_Program.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="7">
   <div class="chapter-icon">📝</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 7 · Assembly Language Program</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic7_Assembly_Language_Program.html">Topic 7 · Assembly Language Program</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Syntax, Directives, Trap Codes, Memory Map</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic7_Assembly_Language_Program.html" download="Topic7_Assembly_Language_Program.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic7_Assembly_Language_Program.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic7_Exercises_Assembly_Language.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="7">
   <div class="chapter-icon">✏️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 7 · Assembly Language Program</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic7_Exercises_Assembly_Language.html">Topic 7 · Assembly Language Program</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">Assembler, Symbol Table, Instruction Encoding (ข้อ 7.1-7.31) พร้อมเฉลยทีละขั้นตอน</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic7_Exercises_Assembly_Language.html" download="Topic7_Exercises_Assembly_Language.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic7_Exercises_Assembly_Language.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic8_Data_Structures_and_Subroutines.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="8">
   <div class="chapter-icon">📚</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 8 · Data Structures and Subroutines</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic8_Data_Structures_and_Subroutines.html">Topic 8 · Data Structures and Subroutines</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Stack, Call Stack, Calling Convention</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic8_Data_Structures_and_Subroutines.html" download="Topic8_Data_Structures_and_Subroutines.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic8_Data_Structures_and_Subroutines.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic9_InputOutput.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="9">
   <div class="chapter-icon">🔌</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 9 · Input/Output</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic9_InputOutput.html">Topic 9 · Input/Output</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Memory-Mapped I/O, Polling, Interrupt-Driven I/O</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic9_InputOutput.html" download="Topic9_InputOutput.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic9_InputOutput.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
 <div class="section-divider">
   <h2>ส่วนที่ 2 · RISC-V (Topic 10–12)</h2>
   <p>ฉบับล่าสุดมีตัวจำลองและแบบฝึกหัดโต้ตอบในตัว — ฉบับก่อนหน้าเก็บไว้ด้านล่าง</p>
 </div>
-<a class="chapter-card" href="Topic9-10_Exercises_LC3_to_RISCV.html">
+<div class="chapter-card cc-has-dl" data-week="10">
   <div class="chapter-icon">✏️</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 9–10 · จาก LC-3 สู่ RISC-V</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic9-10_Exercises_LC3_to_RISCV.html">Topic 9–10 · จาก LC-3 สู่ RISC-V</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">แบบฝึกหัด</span></div>
     <div class="chapter-desc">โจทย์แปลโปรแกรม LC-3 ↔ RV32I พร้อมเฉลยทีละขั้นตอน</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic9-10_Exercises_LC3_to_RISCV.html" download="Topic9-10_Exercises_LC3_to_RISCV.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic9-10_Exercises_LC3_to_RISCV.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic10_LC3_to_RISCV_V3.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="10">
   <div class="chapter-icon">🎮</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 10 · สะพาน LC-3 → RISC-V</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic10_LC3_to_RISCV_V3.html">Topic 10 · สะพาน LC-3 → RISC-V</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span><span class="ds-badge ds-badge--new">ฉบับล่าสุด</span></div>
     <div class="chapter-desc">ฉบับล่าสุด — มีตัวจำลอง/เกมโต้ตอบในตัว (แมปรีจิสเตอร์ LC-3↔RV32I, ฟอร์แมตคำสั่ง) และคำถามแบบคลิกตอบ (อัปโหลด 17 ก.ย. 2569)</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic10_LC3_to_RISCV_V3.html" download="Topic10_LC3_to_RISCV_V3.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic10_LC3_to_RISCV_V3.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic11_RV32I_ISA_and_Assembly_V3.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="11">
   <div class="chapter-icon">🎮</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 11 · RV32I ISA & Assembly</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic11_RV32I_ISA_and_Assembly_V3.html">Topic 11 · RV32I ISA & Assembly</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span><span class="ds-badge ds-badge--new">ฉบับล่าสุด</span></div>
     <div class="chapter-desc">ฉบับล่าสุด — มีตัวจำลองการเข้ารหัสคำสั่ง, Stack Frame, la/li pseudo-instruction และคำถามแบบคลิกตอบ (อัปโหลด 17 ก.ย. 2569)</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic11_RV32I_ISA_and_Assembly_V3.html" download="Topic11_RV32I_ISA_and_Assembly_V3.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic11_RV32I_ISA_and_Assembly_V3.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic12_Single_Cycle_Datapath_and_Control_V3.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="12">
   <div class="chapter-icon">🎮</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 12 · Single-Cycle Datapath & Control</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic12_Single_Cycle_Datapath_and_Control_V3.html">Topic 12 · Single-Cycle Datapath & Control</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span><span class="ds-badge ds-badge--new">ฉบับล่าสุด</span></div>
     <div class="chapter-desc">ฉบับล่าสุด — มีตัวจำลอง Datapath แบบโต้ตอบและคำถามแบบคลิกตอบ (อัปโหลด 17 ก.ย. 2569)</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic12_Single_Cycle_Datapath_and_Control_V3.html" download="Topic12_Single_Cycle_Datapath_and_Control_V3.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic12_Single_Cycle_Datapath_and_Control_V3.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
 <details class="ds-older">
   <summary>ฉบับก่อนหน้าของ Topic 10–12 (4 ฉบับ) — เนื้อหาเดิม เก็บไว้อ้างอิง</summary>
   <div class="ds-older-list">
-<a class="chapter-card" href="Topic10_LC3_to_RISCV.html">
+<div class="chapter-card cc-has-dl" data-week="10">
   <div class="chapter-icon">🌉</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 10 · สะพาน LC-3 → RISC-V (ฉบับแรก)</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic10_LC3_to_RISCV.html">Topic 10 · สะพาน LC-3 → RISC-V (ฉบับแรก)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">เปรียบเทียบ ISA, การย้ายจาก LC-3 สู่ RV32I</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic10_LC3_to_RISCV.html" download="Topic10_LC3_to_RISCV.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic10_LC3_to_RISCV.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic10_LC3_to_RISCV_Detailed.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="10">
   <div class="chapter-icon">🌉</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 10 · สะพาน LC-3 → RISC-V (ฉบับละเอียด)</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic10_LC3_to_RISCV_Detailed.html">Topic 10 · สะพาน LC-3 → RISC-V (ฉบับละเอียด)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">เนื้อหาละเอียดกว่าฉบับด้านบน — diagram, ตารางแมปคำสั่งครบ, ตัวอย่างเขียนโปรแกรมใหม่ (อัปโหลด 17 ก.ย. 2569 ทีหลังฉบับแรกด้านบนซึ่งอัปโหลด 5 ก.ย. 2569)</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic10_LC3_to_RISCV_Detailed.html" download="Topic10_LC3_to_RISCV_Detailed.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic10_LC3_to_RISCV_Detailed.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic11_RV32I_ISA_and_Assembly.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="11">
   <div class="chapter-icon">🧩</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 11 · RV32I ISA & Assembly (ฉบับแรก)</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic11_RV32I_ISA_and_Assembly.html">Topic 11 · RV32I ISA & Assembly (ฉบับแรก)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">ชุดคำสั่ง RV32I แบบเจาะลึก การเขียนโปรแกรม Assembly บน RISC-V</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic11_RV32I_ISA_and_Assembly.html" download="Topic11_RV32I_ISA_and_Assembly.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic11_RV32I_ISA_and_Assembly.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Topic12_Single_Cycle_Datapath_and_Control.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="12">
   <div class="chapter-icon">🔧</div>
   <div class="chapter-info">
-    <div class="chapter-title">Topic 12 · Single-Cycle Datapath & Control (ฉบับแรก)</div>
+    <div class="chapter-title"><a class="cc-main" href="Topic12_Single_Cycle_Datapath_and_Control.html">Topic 12 · Single-Cycle Datapath & Control (ฉบับแรก)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">การออกแบบ Datapath และวงจรควบคุมแบบ Single-Cycle สำหรับ RV32I</div>
+    <div class="cc-actions"><a class="cc-dl" href="Topic12_Single_Cycle_Datapath_and_Control.html" download="Topic12_Single_Cycle_Datapath_and_Control.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Topic12_Single_Cycle_Datapath_and_Control.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
   </div>
 </details>
 <div class="section-divider">
   <h2>ส่วนที่ 3 · ตำรา Patterson &amp; Hennessy (บทที่ 1–6)</h2>
   <p>Computer Organization and Design (RISC-V Edition) — คู่ขนานกับ Topic ด้านบน ละเอียดและกว้างกว่า</p>
 </div>
-<a class="chapter-card" href="PH_Chapter1_Computer_Abstractions_and_Technology.html">
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 1 · Computer Abstractions and Technology</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter1_Computer_Abstractions_and_Technology.html">P&amp;H บทที่ 1 · Computer Abstractions and Technology</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">การนิยามสมรรถนะ (performance), Response Time/Throughput, Power, Multiprocessors, Benchmarks</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter1_Computer_Abstractions_and_Technology.html" download="PH_Chapter1_Computer_Abstractions_and_Technology.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter1_Computer_Abstractions_and_Technology.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="PH_Chapter2_Instructions_Language_of_the_Computer.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 2 · Instructions — Language of the Computer</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter2_Instructions_Language_of_the_Computer.html">P&amp;H บทที่ 2 · Instructions — Language of the Computer</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">ชุดคำสั่ง RISC-V, ตัวถูกดำเนินการแบบรีจิสเตอร์/หน่วยความจำ, การแทนคำสั่งและข้อมูล (41 หัวข้อย่อย ละเอียดที่สุด)</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter2_Instructions_Language_of_the_Computer.html" download="PH_Chapter2_Instructions_Language_of_the_Computer.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter2_Instructions_Language_of_the_Computer.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="PH_Chapter3_Arithmetic_for_Computers.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 3 · Arithmetic for Computers</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter3_Arithmetic_for_Computers.html">P&amp;H บทที่ 3 · Arithmetic for Computers</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">การบวก/ลบเลขจำนวนเต็มและ overflow, เลขคณิตมัลติมีเดีย (SIMD), การคูณ/หาร, จุดลอยตัว</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter3_Arithmetic_for_Computers.html" download="PH_Chapter3_Arithmetic_for_Computers.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter3_Arithmetic_for_Computers.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="PH_Chapter4_The_Processor.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 4 · The Processor</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter4_The_Processor.html">P&amp;H บทที่ 4 · The Processor</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Datapath แบบ Single-Cycle และ Pipelined, Control Unit, ปัญหาสมรรถนะและ Hazard</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter4_The_Processor.html" download="PH_Chapter4_The_Processor.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter4_The_Processor.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="PH_Chapter5_Large_and_Fast_Memory_Hierarchy.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 5 · Large and Fast — Exploiting Memory Hierarchy</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter5_Large_and_Fast_Memory_Hierarchy.html">P&amp;H บทที่ 5 · Large and Fast — Exploiting Memory Hierarchy</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">หลักการ Locality, ลำดับชั้นหน่วยความจำ, เทคโนโลยี Memory/DRAM, Cache</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter5_Large_and_Fast_Memory_Hierarchy.html" download="PH_Chapter5_Large_and_Fast_Memory_Hierarchy.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter5_Large_and_Fast_Memory_Hierarchy.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="PH_Chapter6_Parallel_Processors_Client_to_Cloud.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📘</div>
   <div class="chapter-info">
-    <div class="chapter-title">P&amp;H บทที่ 6 · Parallel Processors from Client to Cloud</div>
+    <div class="chapter-title"><a class="cc-main" href="PH_Chapter6_Parallel_Processors_Client_to_Cloud.html">P&amp;H บทที่ 6 · Parallel Processors from Client to Cloud</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">Serial vs Parallel, ความยากของการเขียนโปรแกรมขนาน, สถาปัตยกรรมมัลติคอร์</div>
+    <div class="cc-actions"><a class="cc-dl" href="PH_Chapter6_Parallel_Processors_Client_to_Cloud.html" download="PH_Chapter6_Parallel_Processors_Client_to_Cloud.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: PH_Chapter6_Parallel_Processors_Client_to_Cloud.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
 <div class="section-divider">
   <h2>ส่วนที่ 4 · เตรียมสอบปลายภาค</h2>
   <p>อ่านสรุปรวมก่อน แล้วทำ Quiz</p>
 </div>
-<a class="chapter-card" href="Final_Exam_Summary_Computer_Organization.html">
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📚</div>
   <div class="chapter-info">
-    <div class="chapter-title">Final · สรุปเตรียมสอบ (P&amp;H บทที่ 1–6 + LC-3 I/O)</div>
+    <div class="chapter-title"><a class="cc-main" href="Final_Exam_Summary_Computer_Organization.html">Final · สรุปเตรียมสอบ (P&amp;H บทที่ 1–6 + LC-3 I/O)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--sum">สรุป</span></div>
     <div class="chapter-desc">สรุปรวม 86 หัวข้อ แยกแท็บตามบท พร้อมรูปประกอบ สูตร เฉลยการบ้าน มินิเกม 61 เกม และ Quiz 43 ข้อในไฟล์เดียว</div>
+    <div class="cc-actions"><a class="cc-dl" href="Final_Exam_Summary_Computer_Organization.html" download="Final_Exam_Summary_Computer_Organization.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Final_Exam_Summary_Computer_Organization.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
-<a class="chapter-card" href="Final_Quiz_Computer_Organization.html">
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
+<div class="chapter-card cc-has-dl" data-week="0">
   <div class="chapter-icon">📝</div>
   <div class="chapter-info">
-    <div class="chapter-title">Final · Quiz ก่อนสอบ (43 ข้อ)</div>
+    <div class="chapter-title"><a class="cc-main" href="Final_Quiz_Computer_Organization.html">Final · Quiz ก่อนสอบ (43 ข้อ)</a></div>
     <div class="ds-badges"><span class="ds-badge ds-badge--quiz">ข้อสอบ</span></div>
     <div class="chapter-desc">Performance/CPI/MIPS, ชุดคำสั่ง RISC-V, วงจรคูณ-หาร, Pipeline และ Hazard, Branch Prediction, Cache/AMAT, LC-3 I/O — เติมคำตอบทีละขั้นพร้อมเฉลย</div>
+    <div class="cc-actions"><a class="cc-dl" href="Final_Quiz_Computer_Organization.html" download="Final_Quiz_Computer_Organization.html" aria-label="ดาวน์โหลดไฟล์ HTML สำหรับเปิดออฟไลน์: Final_Quiz_Computer_Organization.html">⬇ ดาวน์โหลด</a></div>
   </div>
-  <div class="chapter-arrow">&rarr;</div>
-</a>
+  <div class="chapter-arrow" aria-hidden="true">&rarr;</div>
+</div>
   </div>
 </div>
 <footer>Patt &amp; Patel, Introduction to Computing Systems: From Bits and Gates to C and Beyond (3rd ed.)</footer>
@@ -696,6 +756,49 @@ summary{min-height:24px;padding-top:3px;padding-bottom:3px;}
   new MutationObserver(function(muts){
     for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes.length || muts[i].removedNodes.length){ later(); return; } }
   }).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* week-view 2026-11 — no-JS fallback = the original card order */
+(function(){
+  var list=document.querySelector('.chapter-list[data-week-start]'); if(!list) return;
+  list.classList.add('wv-on');
+  var cards=[].slice.call(list.querySelectorAll('.chapter-card'));
+  cards.forEach(function(c,i){c.setAttribute('data-wv-i',i);});
+  var MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var p=list.getAttribute('data-week-start').split('-'); var start=new Date(+p[0],+p[1]-1,+p[2]);
+  function range(w){var a=new Date(start);a.setDate(a.getDate()+7*(w-1));var b=new Date(a);b.setDate(b.getDate()+4);
+    var y=' '+(b.getFullYear()+543);
+    return a.getMonth()===b.getMonth()? a.getDate()+'–'+b.getDate()+' '+MON[b.getMonth()]+y : a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]+y;}
+  function wk(c){return +(c.getAttribute('data-week')||0);}
+  function kind(c){return c.querySelector('.ds-badge--quiz')?1:0;}
+  var KIND=['สรุปบทเรียน','แบบฝึกหัดและแบบทดสอบ'];
+  var bar=document.createElement('div'); bar.className='wv-bar';
+  bar.innerHTML='<span class="wv-label" id="wvLabel">จัดเรียง:</span><div class="wv-seg" role="group" aria-labelledby="wvLabel">'+
+    '<button type="button" data-v="week">ตามสัปดาห์</button><button type="button" data-v="kind">ตามประเภท</button></div>'+
+    '<span class="wv-hint" aria-live="polite"></span>';
+  list.parentNode.insertBefore(bar,list);
+  var hint=bar.querySelector('.wv-hint');
+  function h(text,sub){var e=document.createElement('h2');e.className='ds-group-title wv-h';e.textContent=text+' ';
+    if(sub){var s=document.createElement('span');s.className='wv-sub';s.textContent=sub;e.appendChild(s);} return e;}
+  function render(v){
+    [].slice.call(list.querySelectorAll('.wv-h')).forEach(function(e){e.remove();});
+    var groups={},order=[];
+    cards.forEach(function(c){var k=v==='week'?wk(c):kind(c); if(!(k in groups)){groups[k]=[];order.push(k);} groups[k].push(c);});
+    order.sort(function(a,b){ if(v==='week'){ if(a===0)return 1; if(b===0)return -1; } return a-b; });
+    order.forEach(function(k){
+      var g=groups[k].sort(function(a,b){ return v==='week' ? (kind(a)-kind(b)) || (a.getAttribute('data-wv-i')-b.getAttribute('data-wv-i'))
+                                                            : ((wk(a)||99)-(wk(b)||99)) || (a.getAttribute('data-wv-i')-b.getAttribute('data-wv-i')); });
+      var head = v==='week' ? (k===0 ? h('ภาพรวมทั้งวิชา','ใช้ทบทวนได้ทุกสัปดาห์') : h('Week '+k, range(k))) : h(KIND[k], g.length+' รายการ');
+      list.appendChild(head); g.forEach(function(c){list.appendChild(c);});
+    });
+    [].slice.call(bar.querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===v));});
+    hint.textContent = v==='week' ? 'เรียงจากสัปดาห์แรกไปล่าสุด' : 'แยกสรุปกับแบบฝึกหัด เรียงตามสัปดาห์ในแต่ละกลุ่ม';
+    try{localStorage.setItem('hub_view',v);}catch(e){}
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-v]'); if(b) render(b.getAttribute('data-v'));});
+  var v='week'; try{ if(localStorage.getItem('hub_view')==='kind') v='kind'; }catch(e){}
+  render(v);
 })();
 </script>
 </body>

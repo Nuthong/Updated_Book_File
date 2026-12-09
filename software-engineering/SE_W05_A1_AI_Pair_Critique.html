@@ -155,6 +155,10 @@ header h1{
 .dl-btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--ds-r-sm,8px);background:var(--panel);color:var(--text);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;}
 .dl-btn:hover{border-color:var(--accent2);}
 @media print{.dl-btn{display:none!important;}}
+
+/* v3.7: fenced code in text fields (see splitFences in format.js) */
+pre.code-block{max-width:100%;overflow-x:auto;margin:8px 0;padding:12px 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84rem;line-height:1.55;white-space:pre;border:1px solid var(--border);border-radius:var(--ds-r,12px);background:var(--soft,var(--panel));color:var(--text);}
+pre.code-block code{background:none;padding:0;font-size:inherit;color:inherit;}
 header .subtitle{
   font-size:0.78125rem;
   color:#C9C2AE;
@@ -1213,7 +1217,22 @@ function fmtInline(t){
   t = t.replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?!\*)/g, "$1<em>$2</em>");
   return t;
 }
-function fmtText(str){
+/* v3.7: ```fenced code``` inside any text field (callouts, body, quiz prompt/steps) -> <pre class="code-block">.
+   Old pages relied on it; without this the fences showed as literal ``` characters. */
+function splitFences(str, plain){
+  const s = String(str === undefined || str === null ? "" : str);
+  if(s.indexOf("```") < 0) return plain(s);
+  const re = /```[A-Za-z0-9_+#.-]*[ \t]*\n?([\s\S]*?)```/g;
+  let out = "", last = 0, m;
+  while((m = re.exec(s))){
+    out += plain(s.slice(last, m.index)).replace(/\s+$/, "")
+         + '<pre class="code-block"><code>' + escHtml(m[1].replace(/\n+$/, "")) + '</code></pre>';
+    last = re.lastIndex;
+  }
+  return out + plain(s.slice(last)).replace(/^\s+/, "");
+}
+function fmtText(str){ return splitFences(str, fmtTextPlain); }
+function fmtTextPlain(str){
   let t = escHtml(str);
   const codes = [];
   t = t.replace(/`([^`\n]+?)`/g, (m, c) => { codes.push(c); return "\u0000C" + (codes.length - 1) + "\u0000"; });
@@ -2083,7 +2102,7 @@ function renderContent(){
       } else if(block.type === "warning"){
         html += '<div class="callout callout-warning"><span class="callout-title">ข้อควรระวัง</span>'+fmtText(block.content)+'</div>';
       } else if(block.type === "formula"){
-        html += '<div class="callout callout-formula"><span class="callout-title">'+escHtml(block.label || "สูตร")+'</span>'+escHtml(block.content)+'</div>';
+        html += '<div class="callout callout-formula"><span class="callout-title">'+escHtml(block.label || "สูตร")+'</span>'+splitFences(block.content, escHtml)+'</div>';
       } else if(block.type === "subheading"){
         html += '<h3>'+escHtml(block.content)+'</h3>';
       } else if(block.type === "table"){
@@ -4246,9 +4265,10 @@ if(document.documentElement.getAttribute("data-sidebar") === "closed"){
   }
   function uniqueLabel(base){
     var used = {};
-    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label")] = 1; });
-    if(!used[base]) return base;
-    for(var i=2;;i++){ if(!used[base+" ("+i+")"]) return base+" ("+i+")"; }
+    // landmark-unique compares labels case-insensitively ("Watt" vs "watt" collide)
+    Array.prototype.forEach.call(document.querySelectorAll('[role="region"][aria-label],[role="navigation"][aria-label],[role="complementary"][aria-label]'), function(x){ used[x.getAttribute("aria-label").toLowerCase()] = 1; });
+    if(!used[base.toLowerCase()]) return base;
+    for(var i=2;;i++){ if(!used[(base+" ("+i+")").toLowerCase()]) return base+" ("+i+")"; }
   }
   function fixScroll(){
     Array.prototype.forEach.call(document.querySelectorAll("pre,table,div,ul,ol,section,span,p,code,figure,dl"), function(el){
