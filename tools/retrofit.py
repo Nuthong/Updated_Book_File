@@ -107,7 +107,7 @@ def undefined_classes(data, new_html):
             for v in o:
                 walk(v)
         elif isinstance(o, dict):
-            if o.get("type") == "code":
+            if o.get("type") in ("code", "widget"):  # v3.8: a widget carries its own css (injected at runtime from the data)
                 return
             for v in o.values():
                 walk(v)
