@@ -11,46 +11,5 @@
   "not_on_home": [
     "kana_quiz"
   ],
-  "legacy_pages": [
-    {
-      "file": "computer-organization/Topic10_LC3_to_RISCV_Detailed.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่ (รุ่นเก่าของ Topic 10)"
-    },
-    {
-      "file": "computer-organization/Topic10_LC3_to_RISCV_V3.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่"
-    },
-    {
-      "file": "computer-organization/Topic11_RV32I_ISA_and_Assembly.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่ (รุ่นเก่าของ Topic 11)"
-    },
-    {
-      "file": "computer-organization/Topic11_RV32I_ISA_and_Assembly_V3.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่"
-    },
-    {
-      "file": "computer-organization/Topic12_Single_Cycle_Datapath_and_Control.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่ (รุ่นเก่าของ Topic 12)"
-    },
-    {
-      "file": "computer-organization/Topic12_Single_Cycle_Datapath_and_Control_V3.html",
-      "reason": "เขียนมือ ไม่มีข้อมูล SECTIONS ให้สร้างใหม่"
-    },
-    {
-      "file": "backend-dev/Docker_Intro_and_Overview.html",
-      "reason": "มี widget เฉพาะหน้า (class bw-*) ที่มี CSS/JS อยู่ในไฟล์เดิม template ใหม่ยังไม่รองรับ — retrofit แล้วของเดิมจะพัง (tools/retrofit.py จึงข้ามให้)"
-    },
-    {
-      "file": "backend-dev/HTTP_Protocol_and_Application.html",
-      "reason": "มี widget เฉพาะหน้า (class bw-*) ที่มี CSS/JS อยู่ในไฟล์เดิม template ใหม่ยังไม่รองรับ — retrofit แล้วของเดิมจะพัง (tools/retrofit.py จึงข้ามให้)"
-    },
-    {
-      "file": "computer-organization/Final_Exam_Summary_Computer_Organization.html",
-      "reason": "ใช้ฟีเจอร์ของ template เก่า (ปุ่มบท/ติ๊กอ่านจบ/ข้อสอบฝังใน chapterMeta, quizB64) ที่ template ใหม่ไม่มี — retrofit แล้วฟีเจอร์เหล่านี้หาย (tools/retrofit.py จึงข้ามให้)"
-    },
-    {
-      "file": "computer-organization/Final_Quiz_Computer_Organization.html",
-      "reason": "ใช้ฟิลด์ 'ungraded' ของ template เก่า (ข้อที่ไม่นับคะแนน) ที่ template ใหม่ไม่อ่าน — retrofit แล้วการไม่นับคะแนนจะหาย (tools/retrofit.py จึงข้ามให้)"
-    }
-  ]
+  "legacy_pages": []
 }

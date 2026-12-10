@@ -59,6 +59,10 @@ python3 tools/check_standard.py
 
 ## 6. ข้อยกเว้นปัจจุบัน
 
-ดู `tools/standard.json` → `legacy_pages`: หน้าเขียนมือ 6 หน้าของ computer-organization
-(Topic 10–12 รุ่นเดิมและ V3) ไม่มีข้อมูล SECTIONS ให้ retrofit และโหลดฟอนต์/สคริปต์จากอินเทอร์เน็ต
-ต้องสร้างใหม่จากสื่อต้นฉบับ แล้วลบรายการออกจาก `standard.json`
+ไม่มี — ทุกหน้าในเว็บสร้างด้วย exercise-answer-builder (รวมหน้าเดิมที่เคยเขียนมือ: Topic 10–12 รุ่นเดิมและ V3,
+Docker, HTTP, Final Exam Summary, Final Quiz ซึ่งแปลงเป็นข้อมูล SECTIONS/QUESTIONS ใน template v3.8 แล้ว)
+ถ้าจำเป็นต้องยกเว้นหน้าใดจริง ๆ ให้เพิ่มรายการใน `tools/standard.json` → `legacy_pages` พร้อมเหตุผล
+(`{"file": "โฟลเดอร์/ไฟล์.html", "reason": "…"}`) แล้วลบออกเมื่อแปลงเสร็จ
+
+หน้าที่ต้องมี widget เฉพาะหน้าหรือฟีเจอร์พิเศษ ใช้ block `widget` (html + css + js ในข้อมูล) และโหมดบทของแท็บ
+(`tabTitle`/`tabNum`/`tabMeta`) แทนการเขียนมือ — ดู SKILL.md ของ exercise-answer-builder (v3.8)
