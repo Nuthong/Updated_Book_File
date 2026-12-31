@@ -66,3 +66,7 @@ Docker, HTTP, Final Exam Summary, Final Quiz ซึ่งแปลงเป็�
 
 หน้าที่ต้องมี widget เฉพาะหน้าหรือฟีเจอร์พิเศษ ใช้ block `widget` (html + css + js ในข้อมูล) และโหมดบทของแท็บ
 (`tabTitle`/`tabNum`/`tabMeta`) แทนการเขียนมือ — ดู SKILL.md ของ exercise-answer-builder (v3.8)
+
+ฟีเจอร์ที่ต้องใช้อินเทอร์เน็ต (เช่นปุ่มรันโค้ด C ใน `operating-systems/OS_ExamPrep_W1-7.html`) ใช้ได้เมื่อส่วนที่เหลือของหน้าทำงานออฟไลน์ครบ
+และมีข้อความบอกผู้อ่านตอนไม่มีเน็ต โดยประกาศ `"online": "เหตุผล"` ใน block `widget`
+ต้องใช้ validator ที่รู้จักช่อง `online` (ใหม่กว่า v3.8) รุ่นเดิมจะปฏิเสธการ build/retrofit หน้านี้ แต่ไม่เขียนทับไฟล์
