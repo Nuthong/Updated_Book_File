@@ -194,12 +194,14 @@ def parse(h):
         mode, data = "quiz", raw_json_after(h, "const QUESTIONS = ")
     elif "const SECTIONS = " in h:
         mode, data = "lesson", raw_json_after(h, "const SECTIONS = ")
+    elif "const RECALL = " in h:      # /makerecall page (builder v4.0)
+        mode, data = "recall", raw_json_after(h, "const RECALL = ")
     else:
-        raise ValueError("ไม่พบ const SECTIONS / QUESTIONS — ไม่ใช่หน้าของ builder")
+        raise ValueError("ไม่พบ const SECTIONS / QUESTIONS / RECALL — ไม่ใช่หน้าของ builder")
     m = re.search(r"<title>(.*?)</title>", h, re.S)
     title = unesc(m.group(1)) if m else ""
     sub = ""
-    if mode == "lesson":
+    if mode in ("lesson", "recall"):
         m = re.search(r'<(?:div|p)[^>]*class="subtitle"[^>]*>(.*?)</(?:div|p)>', h, re.S)
         sub = unesc(re.sub(r"<[^>]+>", "", m.group(1))) if m else ""
     else:
@@ -256,7 +258,7 @@ def retrofit(path, dry=False, keep_download_off=False, force=False):
         if r.returncode != 0 or not os.path.exists(out):
             return dict(file=path, ok=False, why="build ล้มเหลว", log=log[-1500:])
         nh = open(out, encoding="utf-8").read()
-        key = "const QUESTIONS = " if p["mode"] == "quiz" else "const SECTIONS = "
+        key = {"quiz": "const QUESTIONS = ", "recall": "const RECALL = "}.get(p["mode"], "const SECTIONS = ")
         if raw_json_after(nh, key) != p["data"]:
             return dict(file=path, ok=False, why="เนื้อหาในไฟล์ใหม่ไม่ตรงกับเดิม", log="")
         if not force:

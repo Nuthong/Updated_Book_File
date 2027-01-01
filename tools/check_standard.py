@@ -43,7 +43,7 @@ def check_page(rep, course, path):
     h = read(path)
     name = os.path.relpath(path, ROOT)
     legacy = LEGACY.get(rel)
-    builder = bool(re.search(r"const (SECTIONS|QUESTIONS) = ", h))
+    builder = bool(re.search(r"const (SECTIONS|QUESTIONS|RECALL) = ", h))
     if not re.search(r"<html[^>]*lang=", h):
         rep.err(rel, "ไม่มี <html lang>")
     if not re.search(r"<title>[^<]+</title>", h):
@@ -60,7 +60,7 @@ def check_page(rep, course, path):
         rep.warn(rel, "หน้าเขียนมือ (ยกเว้นใน standard.json): " + legacy)
         return
     if not builder:
-        rep.err(rel, "ไม่ใช่หน้าที่สร้างด้วย exercise-answer-builder (ไม่มี const SECTIONS/QUESTIONS) — สร้างใหม่ หรือเพิ่มใน standard.json พร้อมเหตุผล")
+        rep.err(rel, "ไม่ใช่หน้าที่สร้างด้วย exercise-answer-builder (ไม่มี const SECTIONS/QUESTIONS/RECALL) — สร้างใหม่ หรือเพิ่มใน standard.json พร้อมเหตุผล")
         return
     if 'class="dl-btn"' not in h:
         rep.err(rel, "ไม่มีปุ่มดาวน์โหลดในหน้า (build --download หรือ tools/retrofit.py)")
