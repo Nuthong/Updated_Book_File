@@ -125,6 +125,12 @@ def main():
     if "--json" in sys.argv:
         out_json = sys.argv[sys.argv.index("--json") + 1]
         args = [a for a in args if a != out_json]
+    if not args:  # ชั้นกลาง (แถบเมนู ธีม ค้นหา) ต้องอยู่ครบทุกหน้าและสารบัญค้นหาต้องตรงกับหน้าจริง
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "apply_shell.py"), "--check"], capture_output=True, text=True)
+        if r.returncode:
+            print(r.stdout + r.stderr + "→ รัน python3 tools/apply_shell.py")
+            return 1
     root_idx = read(os.path.join(ROOT, "index.html"))
     courses = args or sorted(d for d in os.listdir(ROOT)
                             if os.path.isfile(os.path.join(ROOT, d, "index.html")) and d not in SKIP_DIRS and not d.startswith("."))
