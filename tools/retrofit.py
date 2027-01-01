@@ -190,14 +190,16 @@ def unesc(s):
 
 def parse(h):
     """settings + content of a built page (old or new template)."""
-    if "const QUESTIONS = " in h:
+    if "const TOPICS = " in h:        # /makerecall page (also has QUESTIONS, so test it first); languages from builder v4.1
+        mode, data = "recall", raw_json_after(h, "const TOPICS = ")
+    elif "const QUESTIONS = " in h:
         mode, data = "quiz", raw_json_after(h, "const QUESTIONS = ")
     elif "const SECTIONS = " in h:
         mode, data = "lesson", raw_json_after(h, "const SECTIONS = ")
-    elif "const RECALL = " in h:      # /makerecall page (builder v4.0)
+    elif "const RECALL = " in h:      # older /makerecall page: card deck
         mode, data = "recall", raw_json_after(h, "const RECALL = ")
     else:
-        raise ValueError("ไม่พบ const SECTIONS / QUESTIONS / RECALL — ไม่ใช่หน้าของ builder")
+        raise ValueError("ไม่พบ const SECTIONS / QUESTIONS / TOPICS / RECALL — ไม่ใช่หน้าของ builder")
     m = re.search(r"<title>(.*?)</title>", h, re.S)
     title = unesc(m.group(1)) if m else ""
     sub = ""
@@ -253,12 +255,15 @@ def retrofit(path, dry=False, keep_download_off=False, force=False):
             cmd += ["--sets", str(p["sets"])]
         if p["lang_labels"]:
             cmd += ["--lang-base", p["lang_base"], "--lang-labels", p["lang_labels"]]
+        if p["mode"] == "recall" and p["data"] and isinstance(p["data"], list) and p["data"][0].get("i18n"):
+            for lang, v in raw_json_after(h, "const head = ").items():
+                cmd += ["--head", f"{lang}={v['title']}|{v['subtitle']}"]
         r = subprocess.run(cmd, capture_output=True, text=True)
         log = (r.stdout + r.stderr).strip()
         if r.returncode != 0 or not os.path.exists(out):
             return dict(file=path, ok=False, why="build ล้มเหลว", log=log[-1500:])
         nh = open(out, encoding="utf-8").read()
-        key = {"quiz": "const QUESTIONS = ", "recall": "const RECALL = "}.get(p["mode"], "const SECTIONS = ")
+        key = {"quiz": "const QUESTIONS = ", "recall": "const TOPICS = " if "const TOPICS = " in h else "const RECALL = "}.get(p["mode"], "const SECTIONS = ")
         if raw_json_after(nh, key) != p["data"]:
             return dict(file=path, ok=False, why="เนื้อหาในไฟล์ใหม่ไม่ตรงกับเดิม", log="")
         if not force:
