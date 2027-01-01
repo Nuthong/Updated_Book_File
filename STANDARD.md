@@ -15,12 +15,13 @@
 
 ## 2. หน้า (page)
 
-- สร้างด้วย **exercise-answer-builder** (มี `const SECTIONS`, `const QUESTIONS` หรือ `const RECALL` ในไฟล์) → ไฟล์เดียวจบ ออฟไลน์ได้
+- สร้างด้วย **exercise-answer-builder** (มี `const SECTIONS`, `const QUESTIONS`, `const TOPICS` หรือ `const RECALL` ในไฟล์) → ไฟล์เดียวจบ ออฟไลน์ได้
 - มี `<html lang>`, `<title>`, meta viewport, ลิงก์กลับสารบัญ (`back-to-index`) ที่ชี้ไฟล์ที่มีอยู่
 - มีปุ่มดาวน์โหลดในหน้า (`class="dl-btn"` — สร้างด้วย `--download`)
 - หน้าสรุปแบบแท็บใช้ tab bar แบบ ARIA (`role="tablist"`, builder v3.6 ขึ้นไป)
 - ไม่โหลด script / stylesheet / ฟอนต์จากอินเทอร์เน็ต
-- หน้าทวนความจำ (`/makerecall`, builder v4.0): ชื่อไฟล์ลงท้าย `_Recall` หรือ `_Recall_<ช่วง>` · ทุกหน้าของวิชาใช้ชื่อ `deck` เดียวกัน (ชื่อโฟลเดอร์วิชา) และห้ามเปลี่ยนภายหลัง เพราะความจำของผู้เรียนผูกกับชื่อนี้ · แก้หน้ารายสัปดาห์แล้วต้องสร้างหน้าภาพรวมใหม่ด้วย · ผ่าน `play_recall.js`
+- หน้าเรียนแล้วใช้เลย (`/makerecall`, มี `const TOPICS`): ชื่อไฟล์ลงท้าย `_Recall` · ป้าย “ทวนความจำ” · วางต่อจากหน้าสรุปของสัปดาห์/บทเดียวกัน · หลายภาษา (v4.1) เก็บใน `i18n` ของแต่ละหัวข้อ ไทยเป็นภาษาหลัก · ห้ามเปลี่ยนชื่อหัวข้อและคำถามการ์ดฉบับไทยโดยไม่จำเป็น เพราะความคืบหน้าผูกกับข้อความนี้
+- หน้าการ์ดทวนความจำแบบชุด (`const RECALL`, OS และ Japanese): ชื่อไฟล์ลงท้าย `_Recall` หรือ `_Recall_<ช่วง>` · ทุกหน้าของวิชาใช้ชื่อ `deck` เดียวกัน (ชื่อโฟลเดอร์วิชา) และห้ามเปลี่ยนภายหลัง เพราะความจำของผู้เรียนผูกกับชื่อนี้ · แก้หน้ารายสัปดาห์แล้วต้องสร้างหน้าภาพรวมใหม่ด้วย · ผ่าน `play_recall.js`
 - ผ่าน `audit_page.js` (ไม่มี overflow, contrast, ข้อผิดพลาด JS) — ตรวจก่อน publish ทุกครั้ง
 
 ## 3. วิชาหน้าเดียว (single-page)
@@ -49,8 +50,8 @@ python3 tools/check_standard.py <โฟลเดอร์>
 
 ```bash
 export EAB_SCRIPTS=<โฟลเดอร์ scripts ของ exercise-answer-builder>
-python3 tools/retrofit.py --dry-run $(grep -lE "const (SECTIONS|QUESTIONS|RECALL) = " */*.html | grep -v /index.html)   # ดูก่อน
-python3 tools/retrofit.py $(grep -lE "const (SECTIONS|QUESTIONS|RECALL) = " */*.html | grep -v /index.html)             # แทนที่จริง
+python3 tools/retrofit.py --dry-run $(grep -lE "const (SECTIONS|QUESTIONS|TOPICS|RECALL) = " */*.html | grep -v /index.html)   # ดูก่อน
+python3 tools/retrofit.py $(grep -lE "const (SECTIONS|QUESTIONS|TOPICS|RECALL) = " */*.html | grep -v /index.html)             # แทนที่จริง
 python3 tools/check_standard.py
 ```
 
