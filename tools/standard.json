@@ -2,7 +2,8 @@
   "single_page_courses": [
     "7habits",
     "statistics",
-    "kana_quiz"
+    "kana_quiz",
+    "programming"
   ],
   "not_courses": [
     "tools",

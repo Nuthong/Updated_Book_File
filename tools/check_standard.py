@@ -78,8 +78,8 @@ def check_hub(rep, course):
     rel = f"{course}/index.html"
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, course, "*.html")) if not p.endswith("index.html"))
     cards = re.findall(r'<(?:a|div) class="chapter-card([^"]*)"([^>]*)>(.*?)<div class="chapter-arrow', h, flags=re.S)
-    if not re.search(r'class="chapter-list"[^>]*data-week-start="\d{4}-\d{2}-\d{2}"', h):
-        rep.err(rel, "ไม่มี data-week-start บน .chapter-list (ต้องแบ่งตามสัปดาห์: publish.py --week-start)")
+    if not re.search(r'class="chapter-list"[^>]*data-week-start="(?:\d{4}-\d{2}-\d{2}|chapter)"', h):
+        rep.err(rel, "ไม่มี data-week-start บน .chapter-list (ต้องแบ่งตามสัปดาห์หรือตามบท: publish.py --week-start)")
     linked = set()
     for cls, attrs, body in cards:
         href = (re.search(r'href="([^"#]+)"', attrs) or re.search(r'href="([^"#]+)"', body))
