@@ -13,47 +13,64 @@ try{ FRAMED = window.self !== window.top; }catch(e){ FRAMED = true; }
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function put(k, v){ try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} }
 function getJ(k, d){ try{ return JSON.parse(get(k)) || d; }catch(e){ return d; } }
-var THEMES = [["white","ขาว","#ffffff","#1f2328"],["paper","กระดาษ","#f6f4ee","#2a2a26"],["sepia","ซีเปีย","#f1e7d0","#3b2f1e"],["grey","เทา","#dfe2e6","#22262b"],
-              ["dark","มืด","#1b2028","#e8e5dc"],["black","มืดสนิท","#000000","#e9eaec"],["contrast","คมชัดสูง","#ffffff","#000000"],["auto","ตามเครื่อง","linear-gradient(90deg,#f6f4ee 50%,#1b2028 50%)","#8a5a00"]];
-var DARK = {dark:1, black:1}, SIZES = ["xs","sm","md","lg","xl"], SIZE_TXT = ["เล็กมาก","เล็ก","ปกติ","ใหญ่","ใหญ่มาก"];
+/* themes:start สร้างจาก tools/themes.py ห้ามแก้ด้วยมือ: [ชุด, ชื่อ, [ธีมสว่าง, พื้น, ตัวอักษร, ลิงก์], [ธีมมืด, …]] */
+var PAIRS = [["paper","กระดาษ",["paper","#f6f4ee","#2a2a26","#2b6cb0"],["dark","#1b2028","#e8e5dc","#8ec1f2"]],
+  ["white","ขาวสะอาด",["white","#ffffff","#1f2328","#2b6cb0"],["black","#000000","#e9eaec","#8ec1f2"]],
+  ["sepia","ซีเปีย",["sepia","#f1e7d0","#3b2f1e","#7a4312"],["sepia-dark","#231a12","#ecdcc0","#e0a86a"]],
+  ["grey","เทา",["grey","#dfe2e6","#22262b","#2b5c96"],["grey-dark","#202225","#e3e5e8","#9cc0e8"]],
+  ["contrast","คมชัดสูง",["contrast","#ffffff","#000000","#0000b8"],["contrast-dark","#000000","#ffffff","#ffe14d"]],
+  ["forest","ป่าสน",["forest","#efebd4","#484c54","#5e6a01"],["forest-dark","#2d353b","#ddd0b9","#b7d098"]],
+  ["rose","กุหลาบ",["rose","#faf4ed","#534e73","#9e4c63"],["rose-dark","#191724","#e0def4","#ebbcba"]],
+  ["pastel","พาสเทล",["pastel","#e6e9ef","#484b63","#7920ef"],["pastel-dark","#1e1e2e","#cdd6f4","#cba6f7"]],
+  ["polar","ขั้วโลก",["polar","#e5e9f0","#2e3440","#426287"],["polar-dark","#2e3440","#eceff4","#b0d4de"]],
+  ["retro","ย้อนยุค",["retro","#fbf1c7","#3c3836","#af3a03"],["retro-dark","#282828","#ebdbb2","#fabd2f"]],
+  ["deep","ทะเลลึก",["deep","#fdf6e3","#48565d","#1b6aa6"],["deep-dark","#002b36","#bdbfbf","#3bccc3"]]];
+/* themes:end */
+var MODES = [["light","สว่าง"],["dark","มืด"],["auto","ตามเครื่อง"]];
+var SIZES = ["xs","sm","md","lg","xl"], SIZE_TXT = ["เล็กมาก","เล็ก","ปกติ","ใหญ่","ใหญ่มาก"];
 var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : {matches:false};
 var set = getJ("lib-set", null);
 if(!set){ /* ครั้งแรก: รับค่าที่เคยตั้งไว้ในหน้าเดิม */
   var old = get("eab-theme") || get("book_theme");
-  set = {theme: old === "dark" ? "dark" : old === "light" ? "paper" : "auto"};
+  set = {mode: old === "dark" || old === "light" ? old : "auto"};
 }
-if(!THEMES.some(function(t){ return t[0] === set.theme; })) set.theme = "auto";
+fixLook();
+/* ค่ารุ่นก่อนเก็บชื่อธีมเดียว: แปลงเป็นชุดสี+โหมดที่หน้าตาเหมือนเดิม */
+function fixLook(){
+  if(set.theme && !set.pair) PAIRS.forEach(function(p){ [2,3].forEach(function(k){ if(p[k][0] === set.theme){ set.pair = p[0]; set.mode = k === 3 ? "dark" : "light"; } }); });
+  delete set.theme; delete set.light;
+  if(!PAIRS.some(function(p){ return p[0] === set.pair; })) set.pair = "paper";
+  if(!MODES.some(function(m){ return m[0] === set.mode; })) set.mode = "auto";
+}
 var fs0 = get("eab-fontsize"); set.size = SIZES.indexOf(fs0) >= 0 ? fs0 : (SIZES.indexOf(set.size) >= 0 ? set.size : "md");
 function save(){ put("lib-set", JSON.stringify(set)); }
-function real(){ return set.theme === "auto" ? (mq.matches ? "dark" : "paper") : set.theme; }
+function mode(){ return set.mode === "auto" ? (mq.matches ? "dark" : "light") : set.mode; }
+function real(){ return PAIRS.filter(function(p){ return p[0] === set.pair; })[0][mode() === "dark" ? 3 : 2][0]; }
 var OWN_SIZE = !!document.querySelector('script[data-boot="view-prefs"]');
 
 function applyLook(){
-  var t = real(), mode = DARK[t] ? "dark" : "light";
-  H.setAttribute("data-lib-theme", t);
-  put("eab-theme", mode); put("book_theme", mode);
-  if(H.getAttribute("data-theme") !== mode) H.setAttribute("data-theme", mode);
+  var m = mode();
+  H.setAttribute("data-lib-theme", real());
+  put("eab-theme", m); put("book_theme", m);
+  if(H.getAttribute("data-theme") !== m) H.setAttribute("data-theme", m);
   H.setAttribute("data-lib-font", set.font || "default");
   H.setAttribute("data-lib-motion", set.still ? "off" : "on");
   put("eab-fontsize", set.size);
   if(OWN_SIZE) H.setAttribute("data-fontsize", set.size); else H.setAttribute("data-lib-zoom", set.size);
   var b = document.getElementById("themeToggleBtn") || document.getElementById("themeToggle");
-  if(b && b.children.length === 0) b.textContent = mode === "dark" ? "☀️" : "🌙";
+  if(b && b.children.length === 0) b.textContent = m === "dark" ? "☀️" : "🌙";
   ["fontDownBtn","fontUpBtn"].forEach(function(id, k){ var e = document.getElementById(id); if(e) e.disabled = set.size === SIZES[k ? 4 : 0]; });
 }
 applyLook();
-if(mq.addEventListener) mq.addEventListener("change", function(){ if(set.theme === "auto"){ applyLook(); paintPanel(); } });
+if(mq.addEventListener) mq.addEventListener("change", function(){ if(set.mode === "auto"){ applyLook(); paintPanel(); } });
 /* ปุ่ม 🌙 และ ก+/ก− เดิมของแต่ละหน้ายังใช้ได้: ตามค่าที่ปุ่มเหล่านั้นเปลี่ยน */
 new MutationObserver(function(){
   var m = H.getAttribute("data-theme"), ch = false;
-  if(m && m !== (DARK[real()] ? "dark" : "light")){
-    if(m === "dark"){ set.light = set.theme === "auto" ? "paper" : set.theme; set.theme = "dark"; } else set.theme = set.light && !DARK[set.light] ? set.light : "paper";
-    ch = true;
-  }
+  if((m === "light" || m === "dark") && m !== mode()){ set.mode = m; ch = true; } /* สลับด้านภายในชุดสีเดียวกัน */
   var z = OWN_SIZE && H.getAttribute("data-fontsize"); if(z && z !== set.size && SIZES.indexOf(z) >= 0){ set.size = z; ch = true; }
   if(ch){ save(); applyLook(); paintPanel(); }
 }).observe(H, {attributes:true, attributeFilter:["data-theme","data-fontsize"]});
-window.addEventListener("storage", function(e){ if(e.key === "lib-set"){ set = getJ("lib-set", set); applyLook(); paintPanel(); } });
+window.addEventListener("storage", function(e){ if(e.key === "lib-set"){ set = getJ("lib-set", set); fixLook(); applyLook(); paintPanel(); } });
 
 /* ---------- เครื่องมือเล็ก ๆ ---------- */
 function el(tag, attrs, kids){
@@ -83,9 +100,14 @@ var setP = null, langBox = null;
 function radio(list, cur, fn, cls){ var g = el("div", {role:"radiogroup", "class":cls || "lib-row"}); list.forEach(function(x){ g.appendChild(el("button", {type:"button", role:"radio", "class":"lib-btn", "data-v":x[0], "aria-checked":String(x[0] === cur), text:x[1], onclick:function(){ fn(x[0]); }})); }); return g; }
 function openSet(){
   setP = null; var p = panel("ตั้งค่า"); setP = p;
-  p.appendChild(el("h3", {text:"ธีม", role:"heading", "aria-level":"3"}));
-  var g = el("div", {"class":"lib-themes", role:"radiogroup", "aria-label":"ธีม"});
-  THEMES.forEach(function(t){ g.appendChild(el("button", {type:"button", role:"radio", "data-theme-v":t[0], onclick:function(){ set.theme = t[0]; save(); applyLook(); paintPanel(); }}, [el("i", {style:"background:" + t[2] + ";color:" + (t[0] === "auto" ? "transparent" : t[3]), "aria-hidden":"true", text:"กข"}), t[1]])); });
+  p.appendChild(el("h3", {text:"โหมด", role:"heading", "aria-level":"3"}));
+  var md = el("div", {"class":"lib-modes", role:"radiogroup", "aria-label":"โหมด"});
+  MODES.forEach(function(m){ md.appendChild(el("button", {type:"button", role:"radio", "class":"lib-btn", "data-mode-v":m[0], text:m[1], onclick:function(){ set.mode = m[0]; save(); applyLook(); paintPanel(); }})); });
+  p.appendChild(md);
+  p.appendChild(el("h3", {text:"ชุดสี", role:"heading", "aria-level":"3"}));
+  var g = el("div", {"class":"lib-themes", role:"radiogroup", "aria-label":"ชุดสี"});
+  function side(c){ return el("i", {style:"background:" + c[1] + ";color:" + c[2] + ";--dot:" + c[3], text:"กข"}); }
+  PAIRS.forEach(function(p){ g.appendChild(el("button", {type:"button", role:"radio", "data-pair-v":p[0], onclick:function(){ set.pair = p[0]; save(); applyLook(); paintPanel(); }}, [el("span", {"class":"lib-pair", "aria-hidden":"true"}, [side(p[2]), side(p[3])]), p[1]])); });
   p.appendChild(g);
   p.appendChild(el("h3", {text:"ขนาดตัวอักษร", role:"heading", "aria-level":"3"}));
   p.appendChild(el("div", {"class":"lib-row"}, [
@@ -99,14 +121,15 @@ function openSet(){
   p.appendChild(el("h3", {text:"ภาษาเริ่มต้น", role:"heading", "aria-level":"3"}));
   langBox = el("div", {}); p.appendChild(langBox); paintLang();
   p.appendChild(el("h3", {text:"เริ่มใหม่", role:"heading", "aria-level":"3"}));
-  p.appendChild(el("button", {type:"button", "class":"lib-btn wide", text:"กลับค่าเริ่มต้นทั้งหมด", onclick:function(){ var l = set.lang; set = {theme:"auto", size:"md"}; save(); applyLook(); paintPanel(); if(l) setLang(""); }}));
+  p.appendChild(el("button", {type:"button", "class":"lib-btn wide", text:"กลับค่าเริ่มต้นทั้งหมด", onclick:function(){ var l = set.lang; set = {pair:"paper", mode:"auto", size:"md"}; save(); applyLook(); paintPanel(); if(l) setLang(""); }}));
   p.appendChild(el("p", {"class":"lib-note", text:"ค่าที่ตั้งใช้กับทุกหน้าของห้องสมุด และเก็บในเบราว์เซอร์เครื่องนี้ ความคืบหน้าของบทเรียนไม่หายเมื่อกลับค่าเริ่มต้น"}));
   paintPanel();
 }
 function size(d){ var i = Math.max(0, Math.min(4, SIZES.indexOf(set.size) + d)); set.size = SIZES[i]; save(); applyLook(); paintPanel(); }
 function paintPanel(){
   if(!setP) return;
-  setP.querySelectorAll("[data-theme-v]").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.themeV === set.theme)); });
+  setP.querySelectorAll("[data-pair-v]").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.pairV === set.pair)); });
+  setP.querySelectorAll("[data-mode-v]").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.modeV === set.mode)); });
   var i = SIZES.indexOf(set.size); setP.querySelector("[data-zt]").textContent = SIZE_TXT[i];
   setP.querySelector('[data-z="-1"]').disabled = i === 0; setP.querySelector('[data-z="1"]').disabled = i === 4;
   setP.querySelectorAll("[data-fonts] button").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.v === (set.font || "default"))); });

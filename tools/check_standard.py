@@ -131,6 +131,10 @@ def main():
         if r.returncode:
             print(r.stdout + r.stderr + "→ รัน python3 tools/apply_shell.py")
             return 1
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "themes.py"), "--check"], capture_output=True, text=True)
+        if r.returncode:
+            print(r.stdout + r.stderr)
+            return 1
     root_idx = read(os.path.join(ROOT, "index.html"))
     courses = args or sorted(d for d in os.listdir(ROOT)
                             if os.path.isfile(os.path.join(ROOT, d, "index.html")) and d not in SKIP_DIRS and not d.startswith("."))
