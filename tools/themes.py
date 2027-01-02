@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""ชุดสีของห้องสมุด: แหล่งเดียวของธีมแบบจับคู่ (สว่าง+มืด)
-ใช้: python3 tools/themes.py          เขียนสีลง assets/shell.css และรายชื่อลง assets/shell.js
-     python3 tools/themes.py --check  ตรวจว่าไฟล์ตรงกับที่นี่ และทุกสีผ่านเกณฑ์ความอ่านง่าย
+"""ชุดสีแบบจับคู่ (สว่าง+มืด) ไฟล์นี้เหมือนกันทั้งในห้องสมุด (tools/themes.py) และใน skill (scripts/themes.py)
+ใช้: python3 themes.py          เขียนสีและรายชื่อลงไฟล์ปลายทาง (ห้องสมุด: assets/shell.* · skill: assets/parts/themes.*)
+     python3 themes.py --check  ตรวจว่าไฟล์ตรงกับที่นี่ และทุกสีผ่านเกณฑ์ความอ่านง่าย
 เพิ่มชุดใหม่: เพิ่มหนึ่งรายการใน PAIRS แล้วรัน สีที่จางเกินเกณฑ์จะถูกปรับให้เอง"""
 import colorsys, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "assets/shell" if (ROOT / "assets/shell.css").exists() else "assets/parts/themes"
 
 # สีหลักของแต่ละด้าน: พื้น, กล่อง, เส้น, ตัวอักษร, ข้อความรอง, ลิงก์, แถบหัว, ปุ่ม
 # None = ด้านนี้ใช้สีเดิมที่เขียนไว้ใน shell.css หรือในหน้า (ใส่ [พื้น, ตัวอักษร, ลิงก์] สำหรับภาพตัวอย่างแทน)
@@ -103,12 +104,12 @@ def build():
 
 def main():
     css, js = build(); bad = 0
-    for f, body in (("assets/shell.css", css), ("assets/shell.js", js)):
+    for f, body in ((BASE + ".css", css), (BASE + ".js", js)):
         p = ROOT / f; old = p.read_text(encoding="utf-8")
         new, n = re.subn(r"(/\* themes:start[^\n]*\n).*?(\n/\* themes:end \*/)", lambda m: m[1] + body + m[2], old, flags=re.S)
         if n != 1: raise SystemExit(f"{f}: ไม่พบเครื่องหมาย themes:start / themes:end")
         if new != old:
-            if "--check" in sys.argv: print(f"{f}: สีไม่ตรงกับ tools/themes.py ให้รัน python3 tools/themes.py"); bad = 1
+            if "--check" in sys.argv: print(f"{f}: สีไม่ตรงกับ themes.py ให้รัน python3 {sys.argv[0]}"); bad = 1
             else: p.write_text(new, encoding="utf-8"); print("เขียนแล้ว", f)
     return bad
 
