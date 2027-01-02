@@ -65,7 +65,8 @@ def theme(spec, dark):
     good, bad = fit(good, plain + [gs], N, dark), fit(bad, plain + [bs], N, dark)
     flag = fit(gold if dark else "#886321", plain + [fs], N, dark)
     lite = ["#f2efe6", "#eaf1fa"]
-    while min(cr(t, hdr) for t in lite) < 6: hdr = mix(hdr, "#000000", .05)
+    # ลิงก์กลับสารบัญ (#c9dcf0) อยู่บนพื้นโปร่ง 18% ตอนชี้เมาส์ จึงต้องวัดกับพื้นนั้นด้วย
+    while min(cr(t, hdr) for t in lite) < 6 or cr("#c9dcf0", mix(hdr, "#f2efe6", .18)) < 4.6: hdr = mix(hdr, "#000000", .05)
     brand = link if dark else fit(hdr, every, N, dark)
     on = "#14161a" if dark else "#ffffff"
     tok = ("#e3a6dc", "#f0b98a", "#9bd8a8", "#aaa79b") if dark else ("#8a2a7c", "#9a4a00", "#1c6b3a", "#6b6558")
