@@ -43,7 +43,7 @@
 :root[data-lib-theme$="-dark"][data-theme="dark"] .section-card a:not([class]),:root[data-lib-theme$="-dark"][data-theme="dark"] main a:not([class]){color:var(--accent2-text)}
 :root[data-lib-theme$="-dark"][data-theme="dark"] .chapter-head,:root[data-lib-theme$="-dark"][data-theme="dark"] .chapter-head :is(.num,h2){color:var(--on-accent)}
 :root[data-lib-theme$="-dark"][data-theme="dark"] :is(.callout-note,.callout-added) .callout-title{color:var(--accent2-text)}
-:root[data-lib-theme$="-dark"][data-theme="dark"] .callout-example .callout-title,:root[data-lib-theme$="-dark"][data-theme="dark"] .eq-table-card .title,:root[data-lib-theme="polar"][data-theme="light"] .callout-example:not(.callout-quiz) .callout-title{color:var(--flag-text)}
+:root[data-lib-theme$="-dark"][data-theme="dark"] .callout-example .callout-title,:root[data-lib-theme$="-dark"][data-theme="dark"] .eq-table-card .title,:root[data-lib-theme][data-theme="light"] .callout-example:not(.callout-quiz) .callout-title{color:var(--flag-text)}
 :root[data-lib-theme$="-dark"][data-theme="dark"] :is(.tab-bar .tab-count,.toc-tab-label,#tocTabLabel){color:var(--text-soft)}
 }
 :root[data-lib-theme="contrast-dark"] main a,:root[data-lib-theme="contrast-dark"] .wrap a:not(.chapter-card):not(.book-card){text-decoration:underline}
